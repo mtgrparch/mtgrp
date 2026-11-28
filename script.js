@@ -181,7 +181,7 @@ const PROJECTS = [
     ],
     photos: 20,
     preview: 3,
-    grid: [15, 2, 3],
+    grid: [15, 13, 3],
   },
   {
     id: "p14",
