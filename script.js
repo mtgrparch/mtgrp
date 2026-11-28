@@ -181,6 +181,7 @@ const PROJECTS = [
     ],
     photos: 20,
     preview: 3,
+    grid: [15, 2, 3],
   },
   {
     id: "p14",
@@ -545,8 +546,9 @@ function buildTileList() {
   const tiles = [];
   PROJECTS.forEach(p => {
     if (p.photos <= 0 || (p.preview ?? 3) <= 0) return; // hidden from grid; accessible via work list
-    const count = Math.min(p.preview ?? 3, p.photos);
-    for (let i = 1; i <= count; i++) {
+    // `grid: [n, …]` picks which photos appear; otherwise the first `preview` ones
+    const picks = p.grid || Array.from({ length: Math.min(p.preview ?? 3, p.photos) }, (_, i) => i + 1);
+    for (const i of picks) {
       const num = String(i).padStart(2, '0');
       tiles.push({ name: `${p.id}-${num}`, projectId: p.id, label: p.title });
     }
