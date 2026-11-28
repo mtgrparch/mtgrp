@@ -164,6 +164,24 @@ function buildAboutHTML() {
 // ── 2. PROJECT REGISTRY ───────────────────────────────────────────────────────
 const PROJECTS = [
   {
+    id: "p15",
+    title: "A Stone in the Garden",
+    subtitle: "Hotel",
+    desc: "A hotel of fifty-six keys in Tripoli, Lebanon, on a plot of the vanished orchard plain that once surrounded the old city. Its Arabic name, Khan El Basatin, the khan of the orchards, joins the city's two oldest figures of hospitality: the khan, which held a garden inside its stone, and the bustan, the orchard. Here the relation is turned inside out. The stone stands at the centre and the garden surrounds it, climbs its terraces and reaches its roof. The building is a load-bearing frame of Lebanese limestone, piers and bands laid rather than clad, gathered in a strict order: stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed. Every stone is numbered and set in lime, so the frame can be taken apart again. The glass stands deep in the shadow of the stone, whose mass keeps the rooms cool by day and gives its heat back to the night breeze from the sea. The ground floor, with its lobby, café and restaurant, belongs to the city and opens onto a restored orchard of olive, carob, bitter orange and pomegranate.",
+    info: [
+      { label: "Location",    value: "Tripoli, LB" },
+      { label: "Type",        value: "Hospitality" },
+      { label: "Size",        value: "6,444 m²" },
+      { label: "Status",      value: "Competition" },
+      { label: "Avg Hot",     value: "24°C" },
+      { label: "Avg Cold",    value: "15°C" },
+      { label: "Elevation",   value: "10m" },
+      { label: "Coordinates", value: "34°N36°E" },
+    ],
+    photos: 19,
+    preview: 3,
+  },
+  {
     id: "p14",
     title: "A Well-Tempered House",
     subtitle: "Family Housing",
