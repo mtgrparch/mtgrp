@@ -177,8 +177,9 @@ const PROJECTS = [
       { label: "Avg Cold",    value: "15°C" },
       { label: "Elevation",   value: "10m" },
       { label: "Coordinates", value: "34°N36°E" },
+      { label: "Team",        value: ["Joe Chamata", "Andrew Georges", "Nahi El Khoury", "Charbel Abou Chakra"] },
     ],
-    photos: 19,
+    photos: 20,
     preview: 3,
   },
   {
