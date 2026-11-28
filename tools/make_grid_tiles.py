@@ -39,19 +39,22 @@ WIDTHS = [800, 1400]
 QUALITY = 80
 
 # ── Read the PROJECTS registry straight out of script.js ─────────────────────
-# Each project entry starts with `id: "..."` and ends with `photos: N` and
-# `preview: N` — the same fields buildTileList() uses in the browser.
+# Each project entry starts with `id: "..."` and ends with `photos: N`,
+# `preview: N` and optionally `grid: [n, ...]` — the same fields
+# buildTileList() uses in the browser.
 source = (ROOT / "script.js").read_text(encoding="utf-8")
 projects = re.findall(
-    r'id:\s*"([^"]+)"[\s\S]*?photos:\s*(\d+)\s*,\s*preview:\s*(\d+)', source)
+    r'id:\s*"([^"]+)"[\s\S]*?photos:\s*(\d+)\s*,\s*preview:\s*(\d+)\s*,(?:\s*grid:\s*\[([\d,\s]*)\])?', source)
 if not projects:
     sys.exit("Could not find any PROJECTS entries in script.js — has its format changed?")
 
 # ── Work out which tiles the grid needs (mirrors buildTileList) ──────────────
 needed = []
-for pid, photos, preview in projects:
-    count = min(int(preview), int(photos))
-    for i in range(1, count + 1):
+for pid, photos, preview, grid in projects:
+    if int(photos) <= 0 or int(preview) <= 0:
+        continue
+    picks = [int(n) for n in grid.split(",") if n.strip()] if grid else range(1, min(int(preview), int(photos)) + 1)
+    for i in picks:
         needed.append(f"{pid}-{i:02d}")
 
 # ── Generate whatever is missing or out of date ──────────────────────────────

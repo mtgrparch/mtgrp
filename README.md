@@ -10,6 +10,8 @@ metagroupe architecture and urbanism
 2. In `script.js`, add or edit the project's entry in `PROJECTS`:
    - `photos:` — how many photos the project has (shown in its modal)
    - `preview:` — how many of the first photos appear in the homepage grid
+   - `grid: [15, 2, 3],` (optional, after `preview:`) — pick exactly which
+     photos appear in the grid instead of the first ones
 3–4. **Automatic:** when these changes land on `main` (including edits made
    on github.com), the *Rebuild site* GitHub Action runs steps 3 and 4 for you
    and commits the results a minute later. You can also start it by hand from
