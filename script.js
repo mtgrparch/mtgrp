@@ -178,6 +178,7 @@ const PROJECTS = [
       { label: "Elevation",   value: "10m" },
       { label: "Coordinates", value: "34°N36°E" },
       { label: "Team",        value: ["Joe Chamata", "Andrew Georges", "Nahi El Khoury", "Charbel Abou Chakra"] },
+      { label: "Collaborators", value: ["Christina Karam", "Perla Makhoul"] },
     ],
     photos: 20,
     preview: 3,
@@ -204,13 +205,13 @@ const PROJECTS = [
   {
     id: "p13",
     title: "A Home in the Sun",
-    subtitle: "Home for Seniors",
+    subtitle: "Home for Seniors — 4th Prize",
     desc: "An elderly care facility organized around the natural circadian rhythm to mitigate the disorientation associated with dementia. The architecture establishes a clear structural dichotomy: a dense, in-situ concrete communal core consolidates daytime collective programs, while prefabricated timber wings hold the private, quiet residential households. Designed as a replicable prototype, the modular kit of parts adapts to two distinct topographies. In Lysá nad Labem, the households are compacted into a three-storey pinwheel forming an urban edge, whereas in Milovice, the same units unfold into a two-storey horizontal arrangement following the gentle slope of the land. The project relies on passive climate strategies, utilizing high thermal mass and cross-ventilation, while the landscape functions as an active therapeutic instrument calibrated to provide temporal and olfactory orientation.",
     info: [
       { label: "Location",      value: "Lysá nad Labem, CZ" },
       { label: "Type",          value: "Housing" },
       { label: "Budget",        value: "212,227,500 Kč" },
-      { label: "Status",        value: "Competition" },
+      { label: "Status",        value: "4th Prize" },
       { label: "Avg Hot",   value: "17°C" },
       { label: "Avg Cold",   value: "3°C" },
       { label: "Elevation",   value: "183m" },
