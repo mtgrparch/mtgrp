@@ -12,7 +12,8 @@
       "src": "stories/media/a-stone-in-the-garden-model.jpg",
       "text": "Every stone has a number. The lime is soft enough to let it go.",
       "width": 1240,
-      "y": 700
+      "y": 700,
+      "hud_at": "top"
     }
   ],
   "confirm": [

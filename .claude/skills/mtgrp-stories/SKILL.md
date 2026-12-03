@@ -65,8 +65,14 @@ Make one of MTGRP's four themes visible in the drawings themselves:
 metabolism, circularity, thermal conditions, collective space. One set, one
 idea. If the idea cannot be said in a sentence, the set is not ready.
 
-The climate line is MTGRP's signature, and nobody else does it. The website already records it per project:
-`34°N 36°E · 10 m · 15–24 °C`. Put it on every title card.
+The climate is MTGRP's signature. The website records it per project and shows it
+as a small monospace readout; the stories carry the same readout, bottom right,
+level with the printed link, on every frame except title and climate cards
+(which show it already) and full-bleed images (kept clean):
+`34°N — 36°E` / `T 24°C / 15°C` (average hot / cold, as on the website).
+The title card carries the full line: `34°N 36°E · 10 m · 15–24 °C`.
+Never invent arc-minutes: the website's minutes move with the cursor and are not data.
+If the renderer says the readout sits on a busy area, set `"hud_at": "top"` on that frame (top right, level with the project name).
 
 ### Formats
 0. **Single** (1 frame). The default, everyday story: one strong image, one sentence, the link. Model photographs on black, a construction drawing on white, a night image. Most weeks are three Singles and nothing else. It takes one command to make and one minute to post.

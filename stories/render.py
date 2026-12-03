@@ -29,13 +29,19 @@ Frame types (see .claude/skills/mtgrp-stories/SKILL.md for when to use each):
     single   one image, one sentence, the link: the everyday story
              src, text, label, width, y, bg, focus, text_at, link
 
+Every frame of a project story carries a small readout bottom right, as on the
+website: coordinates and average hot / cold temperature from script.js. Not on
+title and climate cards (they show it already) or full-bleed images (kept
+clean). "hud": true / false on a frame overrides; "hud_at": "top" moves it
+top right, level with the project name, when the bottom of the image is busy.
+
 One-line single story:
     python stories/render.py --single p15 --src stories/media/a-stone-in-the-garden-model.jpg \\
         --text "Every stone is numbered and set in lime." --width 1240 --y 700
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 ROOT = Path(__file__).resolve().parent.parent
 STORIES = ROOT / 'stories'
@@ -64,6 +70,18 @@ def font(family, size, weight=400, italic=False):
             files = [f'karla-latin-{weight}-normal.woff2', f'karla-latin-ext-{weight}-normal.woff2']
         _fonts[key] = tuple(ImageFont.truetype(str(ROOT / 'fonts' / f), size) for f in files)
     return _fonts[key]
+
+_mono = {}
+def mono(size):
+    """The website's HUD uses the system monospace; use the closest one installed."""
+    if size not in _mono:
+        for path in ('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', '/System/Library/Fonts/SFNSMono.ttf',
+                     '/Library/Fonts/Courier New.ttf', 'C:/Windows/Fonts/consola.ttf'):
+            if Path(path).exists():
+                f = ImageFont.truetype(path, size); _mono[size] = (f, f); break
+        else:
+            _mono[size] = font('sans', size, 400)
+    return _mono[size]
 
 def runs(text):
     out = []
@@ -141,6 +159,27 @@ def climate(p):
     if cold and hot: parts.append(f"{cold.replace('°C', '')}–{hot.replace('°C', '')} °C")
     return ' · '.join(parts) or None
 
+def hud_lines(p):
+    """Coordinates and average temperatures, written as the website's data readout."""
+    coord, hot, cold = info(p, 'Coordinates'), info(p, 'Avg Hot'), info(p, 'Avg Cold')
+    m = re.match(r'(\d+)°([NS])\s*(\d+)°([EW])', coord or '')
+    return [x for x in (m and f'{int(m[1])}°{m[2]} — {int(m[3])}°{m[4]}', hot and cold and f'T {hot} / {cold}') if x]
+
+def draw_hud(c, p, at='bottom'):
+    """Small readout like the website's HUD: bottom right, level with the printed link,
+    or (at='top') top right, level with the project name."""
+    lines = hud_lines(p)
+    if not lines: return
+    d = ImageDraw.Draw(c); f = mono(26); tr = round(26 * 0.16)
+    y = SAFE_TOP + 60 if at == 'top' else SAFE_BOTTOM - 30 - 46 * (len(lines) - 1)
+    box = (W - MARGIN - max(measure(ln, f, tracking=tr) for ln in lines), y - 30, W - MARGIN, y + 46 * len(lines) - 30)
+    if ImageStat.Stat(c.crop(box).convert('L')).stddev[0] > 45:
+        print('  ! the readout sits on a busy part of the image; check it, or set "hud": false on this frame')
+    for ln in lines:
+        w = measure(ln, f, tracking=tr)
+        x = W - MARGIN - w
+        draw_text(d, (x, y), ln, f, fill=contrast(c, (x, y - 30, W - MARGIN, y + 8)), tracking=tr); y += 46
+
 # ── Images ──
 def load(src, box=None):
     path = ROOT / 'photos' / f'{src}.webp' if re.fullmatch(r'p\w+-\d+', src) else ROOT / src
@@ -190,9 +229,8 @@ def f_pan(fr, p):
         x = round(i * (im.width - W) / max(steps - 1, 1))
         c = blank(); d = ImageDraw.Draw(c)
         c.paste(im.crop((x, 0, x + W, band)), (0, y))
-        if fr.get('label'): label_text(d, (MARGIN, y + band + 80), fr['label'])
         counter = f'{i + 1}/{steps}'
-        draw_text(d, (W - MARGIN - measure(counter, font('sans', 30, 600)), y + band + 80), counter, font('sans', 30, 600), fill=GREY)
+        label_text(d, (MARGIN, y + band + 80), f"{fr['label']}    {counter}" if fr.get('label') else counter)
         frames.append(c)
     return frames
 
@@ -314,6 +352,7 @@ def f_single(fr, p):
     ty = SAFE_TOP + 60 if fr.get('text_at', 'top') == 'top' else SAFE_BOTTOM - 120 - block
     ink = contrast(c, (MARGIN, ty - 40, W - MARGIN, ty + block))
     if label: label_text(d, (MARGIN, ty), label, fill=ink); ty += 70
+    if fr.get('hud_at') == 'top': ty += 50  # room for the readout's second line
     ty += round(fb[0].size * 0.75)
     for ln in lines: draw_text(d, (MARGIN, ty), ln, fb, fill=ink); ty += lh
     # The link, printed so it can be read even before the sticker goes on top of it.
@@ -368,7 +407,11 @@ def render(path, with_guides=False):
     print(f"{spec['set']}")
     frames = []
     for fr in spec['frames']:
-        for im in TYPES[fr['type']](fr, p): frames.append((im, fr))
+        for im in TYPES[fr['type']](fr, p):
+            # Title and climate cards already show the data, and full-bleed images stay clean;
+            # every other frame carries the readout ("hud": true/false overrides).
+            if p and fr.get('hud', fr['type'] not in ('title', 'climate', 'cover', 'full')): draw_hud(im, p, fr.get('hud_at', 'bottom'))
+            frames.append((im, fr))
     files = []
     for i, (im, fr) in enumerate(frames, 1):
         name = f'{i:02d}.png'; im.save(out / name, optimize=True); files.append((name, fr))
