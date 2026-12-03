@@ -10,21 +10,62 @@
     "highlight": "Projects",
     "measure": "Completion through the three pan frames (exits between 3 and 5 mean the pan is too slow), reshares by Europan and collaborators, new followers from Switzerland.",
     "stickers": [
-      {"frame": 2, "type": "mention", "value": "Europan (official account) and tebt+ (their handles)"},
-      {"frame": 8, "type": "link", "value": "https://www.mtgrp.xyz/projects/die-den-gletscher-bewohnen/ (label: Projekt)"}
+      {
+        "frame": 2,
+        "type": "mention",
+        "value": "Europan (official account) and tebt+ (their handles)"
+      },
+      {
+        "frame": 8,
+        "type": "link",
+        "value": "https://www.mtgrp.xyz/projects/die-den-gletscher-bewohnen/ (label: Projekt)"
+      }
     ]
   },
   "confirm": [
     "Europan edition number and year (shown as plain 'Europan, Winner' until confirmed).",
     "Site name Ruckhalde, taken from Andrew's biography on the website.",
-    "The website spells the title 'Die Den Gletscher Bewohnen'. Correct German is 'Die den Gletscher bewohnen'. The story uses the correct form; fix the website so they match."
+    "The website spells the title 'Die Den Gletscher Bewohnen'. Correct German is 'Die den Gletscher bewohnen'. The story uses the correct form; fix the website so they match.",
+    "Frame 6 with Andrew: is 'the houses follow it' true to the scheme?"
   ],
   "frames": [
-    {"type": "full", "src": "p12-01", "focus": [0.45, 0.5]},
-    {"type": "title", "title": "Die den Gletscher bewohnen", "alt": "Those who inhabit the glacier", "lines": ["Europan, Winner", "Ruckhalde, {place}", "12.4 ha · {climate}"]},
-    {"type": "pan", "src": "p12-04", "steps": 3, "band": 1000, "label": "Section across the site"},
-    {"type": "text", "text": "The glacier is not backdrop but partner: a slow, material presence that shapes the logic of the building."},
-    {"type": "fit", "src": "p12-05", "label": "Three types of dwelling"},
-    {"type": "end", "title": "Die den Gletscher bewohnen"}
+    {
+      "type": "full",
+      "src": "p12-01",
+      "focus": [
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "type": "title",
+      "title": "Die den Gletscher bewohnen",
+      "alt": "Those who inhabit the glacier",
+      "lines": [
+        "Europan, Winner",
+        "Ruckhalde, {place}",
+        "12.4 ha · {climate}"
+      ]
+    },
+    {
+      "type": "pan",
+      "src": "p12-04",
+      "steps": 3,
+      "band": 1000,
+      "label": "Section across the site"
+    },
+    {
+      "type": "text",
+      "text": "Molasse below, moraine above. The glacier made this ground. The houses follow it."
+    },
+    {
+      "type": "fit",
+      "src": "p12-05",
+      "label": "Three types of dwelling"
+    },
+    {
+      "type": "end",
+      "title": "Die den Gletscher bewohnen"
+    }
   ]
 }

@@ -88,6 +88,16 @@ def draw_text(d, xy, text, f, fill=INK, tracking=0):
         ff = f[0 if lat else 1]
         d.text((x, y), r, font=ff, fill=fill, anchor='ls'); x += ff.getlength(r)
 
+def sentences(text):
+    """Each sentence starts on its own line: firmer than letting them run on."""
+    return re.sub(r'(?<=[.!?])\s+(?=[A-Z\u2018\u201C])', '\n', text)
+
+def check_orphans(text, f, width):
+    for para in sentences(text).split('\n'):
+        ls = wrap(para, f, width)
+        if len(ls) > 1 and len(ls[-1].split()) == 1:
+            print(f'  ! "{ls[-1]}" sits alone on a line; shorten or rephrase: {para}')
+
 def wrap(text, f, width):
     lines = []
     for para in text.split('\n'):
@@ -215,7 +225,8 @@ def f_text(fr, p):
     c = blank(); d = ImageDraw.Draw(c)
     fb = font('serif', fr.get('size', 60), italic=fr.get('italic', False))
     lh = round(fb[0].size * 1.3)
-    lines = wrap(fr['text'], fb, W - 2 * MARGIN)
+    if fr.get('text'): check_orphans(fr['text'], fb, W - 2 * MARGIN)
+    lines = wrap(sentences(fr['text']), fb, W - 2 * MARGIN)
     block = len(lines) * lh + (90 if fr.get('label') else 0) + (80 if fr.get('source') else 0)
     y = SAFE_TOP + (SAFE_BOTTOM - SAFE_TOP - block) // 2
     if fr.get('label'): label_text(d, (MARGIN, y), fr['label']); y += 90
@@ -296,7 +307,8 @@ def f_single(fr, p):
     # Label + one sentence, top of the safe area (or bottom, with text_at: "bottom").
     fb = font('serif', fr.get('size', 54), italic=fr.get('italic', False))
     lh = round(fb[0].size * 1.3)
-    lines = wrap(fr.get('text', ''), fb, W - 2 * MARGIN) if fr.get('text') else []
+    if fr.get('text'): check_orphans(fr['text'], fb, W - 2 * MARGIN)
+    lines = wrap(sentences(fr['text']), fb, W - 2 * MARGIN) if fr.get('text') else []
     label = fr.get('label', p['title'] if p else None)
     block = (70 if label else 0) + len(lines) * lh
     ty = SAFE_TOP + 60 if fr.get('text_at', 'top') == 'top' else SAFE_BOTTOM - 120 - block

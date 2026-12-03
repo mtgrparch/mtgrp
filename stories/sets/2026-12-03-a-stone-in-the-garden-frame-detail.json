@@ -10,7 +10,7 @@
     {
       "type": "single",
       "src": "p15-17",
-      "text": "Stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed.",
+      "text": "We start with the city’s old stone, and the blocks the quarry turns away. New stone comes last.",
       "width": 600,
       "y": 600,
       "bg": "white"

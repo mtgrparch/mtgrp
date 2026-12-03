@@ -31,7 +31,7 @@ New photographs the studio sends go in `stories/media/`, named after the project
 `stories/out/` is not committed; re-render whenever needed.
 
 ### Workflow when asked for stories
-1. Read `stories/plan.md` and `stories/log.csv`. Pick the next set(s) from the plan unless asked for something specific.
+1. Read `stories/voice.md` first, then `stories/plan.md` and `stories/log.csv`. Pick the next set(s) from the plan unless asked for something specific.
 2. Choose the format (below) and the images. Look at candidate images before choosing; never pick by filename alone.
 3. Write the set JSON: `strategy` (objective, audience, why_now, hook, when, highlight, measure, stickers) and `confirm` (every fact not on the website, every judgement call the team should check).
 4. Render with `--guides`. Read `overview.jpg` and at least one guides frame. Fix crops, soft images and overflow; re-render.
@@ -93,6 +93,26 @@ The climate line is MTGRP's signature, and nobody else does it. The website alre
 
 ## House rules
 
+### Voice
+Read `stories/voice.md` before writing a single word. It holds the studio's own sentences, its Instagram captions and every line the studio has approved or corrected. Those samples outrank everything in this section. When the user corrects a line, add the before/after pair to voice.md straight away.
+
+The voice is human, poetic and firm, like a Swiss practice. In practice:
+- **Short declarative sentences**, most under ten words. A full stop is firmer than a comma. Fragments are allowed ("Molasse below, moraine above.").
+- **"We", sparingly.** At most once a story. It is how the studio already writes ("We are interested in the spaces in between." "As structuralists we began with a fold.").
+- **Concrete first**: the stone, the lime, the sea wind, the carob, the number. Every image must be physically true. The poetry comes from one exact, unexpected word ("the blocks the quarry *turns away*"), not from decoration.
+- **State, don't persuade.** No sentence explains why it matters. Nothing is praised, and the reader is trusted.
+- **Say it aloud.** Would one of the partners say it at a jury, without notes? If it sounds like a brochure or an essay, cut it in half.
+
+These constructions make text read as machine-written. Never use them:
+- "not X but Y", "rather than", "more than just";
+- a colon that reveals ("partner: a slow, material presence");
+- three items lined up for rhythm (a real sequence of three steps is fine as separate sentences);
+- purpose clauses that explain ("so that", "allowing", "in order to", "so the frame can");
+- em dashes; rhetorical questions; openings like "Here," or "At its heart";
+- abstract nouns doing the work: logic, presence, relation, dialogue, threshold, negotiate, framework, interface, gesture, narrative, identity, experience, sense of.
+
+Do not lift sentences from the website. Some project texts were drafted in Claude sessions and read that way (*A Stone in the Garden* is one). Take the facts from the website and write the sentence fresh.
+
 ### Images
 Order of preference: photographs of built work, construction or prototypes → physical models → construction drawings → sections and plans → site drawings → quiet renders (no posed stock people) → busy lifestyle renders (avoid).
 - Every story carries the link: printed on Single frames and end cards, with a link sticker placed over it in the app. The brief always lists the sticker.
@@ -105,10 +125,9 @@ Order of preference: photographs of built work, construction or prototypes → p
 
 ### Words
 - Facts come from `script.js` and the project pages. Never invent a year, prize, size, client, collaborator or edition. Anything missing goes in `confirm` and stays off the frame until confirmed.
-- Prefer the website's own sentences. Rewrite them only to make them shorter.
 - At most about 25 words per text frame. Present tense, no exclamation marks, no emoji, no hashtags.
 - Avoid: stunning, iconic, seamless, nestled, harmonious, breathtaking, breathes new life, poetic, timeless, innovative, cutting-edge, elevate, curated, journey, oasis, sanctuary, "in dialogue with", and "sustainable" without a measure. Name the thing instead: lime mortar, thermal mass, reclaimed limestone, prefabricated timber.
-- Benchmark voice: the website text of *A Stone in the Garden*. Counter-example: the *Salt Nest* text.
+- Voice samples and corrections live in `stories/voice.md`.
 - Local language where the project is: German for Swiss projects, Spanish for Spanish ones, Czech for Czech ones, the Arabic name for Lebanese projects when one exists (خان البساتين for Khan El Basatin; type Arabic in the Instagram app, since the renderer's fonts are Latin only). A native speaker writes or checks every translation.
 - German titles follow German capitalisation: "Die den Gletscher bewohnen", not "Die Den Gletscher Bewohnen".
 
