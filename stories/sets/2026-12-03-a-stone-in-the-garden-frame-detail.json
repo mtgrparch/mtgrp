@@ -1,0 +1,22 @@
+{
+  "set": "2026-12-03-a-stone-in-the-garden-frame-detail",
+  "project": "p15",
+  "strategy": {
+    "objective": "One image, one sentence, the link: keep the project in view between longer sets.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "frames": [
+    {
+      "type": "single",
+      "src": "p15-17",
+      "text": "Stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed.",
+      "width": 600,
+      "y": 600,
+      "bg": "white"
+    }
+  ],
+  "confirm": [
+    "p15-17 is only 578 px wide; a larger export would be sharper."
+  ]
+}

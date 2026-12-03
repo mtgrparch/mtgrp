@@ -1,0 +1,21 @@
+{
+  "set": "2026-12-03-a-stone-in-the-garden-model",
+  "project": "p15",
+  "strategy": {
+    "objective": "One image, one sentence, the link: keep the project in view between longer sets.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "frames": [
+    {
+      "type": "single",
+      "src": "stories/media/a-stone-in-the-garden-model.jpg",
+      "text": "Every stone is numbered and set in lime, so the frame can be taken apart again.",
+      "width": 1240,
+      "y": 700
+    }
+  ],
+  "confirm": [
+    "Model photo: physical model or a visualisation? Add the credit."
+  ]
+}

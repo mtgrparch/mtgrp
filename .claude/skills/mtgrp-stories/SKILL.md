@@ -24,6 +24,10 @@ seriously.
 | Learning | `stories/log.csv` | Insights per set, filled in after each set expires |
 
 Run: `python stories/render.py stories/sets/<set>.json --guides` (or `--all`).
+A single story in one line (writes the set file, then renders it):
+`python stories/render.py --single p15 --src stories/media/<photo>.jpg --text "One sentence." --name <short-name>`
+(`--width 1240` enlarges and crops the sides; `--y` sets where the image starts; `--bg white` for drawings.)
+New photographs the studio sends go in `stories/media/`, named after the project.
 `stories/out/` is not committed; re-render whenever needed.
 
 ### Workflow when asked for stories
@@ -31,7 +35,7 @@ Run: `python stories/render.py stories/sets/<set>.json --guides` (or `--all`).
 2. Choose the format (below) and the images. Look at candidate images before choosing; never pick by filename alone.
 3. Write the set JSON: `strategy` (objective, audience, why_now, hook, when, highlight, measure, stickers) and `confirm` (every fact not on the website, every judgement call the team should check).
 4. Render with `--guides`. Read `overview.jpg` and at least one guides frame. Fix crops, soft images and overflow; re-render.
-5. Send the user `overview.jpg`, the frames and `brief.md` with SendUserFile. Lead with what needs confirming.
+5. Send the user the frames (`NN.png`, ready to post) and `brief.md` with SendUserFile, plus `overview.jpg` for sets longer than one frame. Lead with what needs confirming.
 6. Update `stories/plan.md`. Commit the set JSON, the plan and the log; never commit `stories/out/`.
 7. Stickers (link, mention) are added by hand in the Instagram app; the brief says which and where. Posting is manual.
 
@@ -44,6 +48,7 @@ Run: `python stories/render.py stories/sets/<set>.json --guides` (or `--all`).
 - `climate`: the project's average cold and hot temperatures, place, coordinates, elevation.
 - `end`: title, project page address, empty band for the link sticker.
 - `cover`: Highlight cover, `text`.
+- `single`: one image, one sentence, the link. `src`, `text`, `label` (defaults to the project title; "" for none), `width`, `y`, `bg` (`extend` stretches the image's own top and bottom rows, which suits studio photographs on black or white; `white`, `black`), `focus`, `text_at` (`top`/`bottom`), `link` (`false` to leave it off a frame inside a longer set). Text colour is picked automatically for contrast.
 The renderer warns when an image is enlarged enough to look soft. Act on the warning: crop less, use `fit`, or ask for a larger export.
 
 ## Strategy
@@ -64,6 +69,7 @@ The climate line is MTGRP's signature, and nobody else does it. The website alre
 `34°N 36°E · 10 m · 15–24 °C`. Put it on every title card.
 
 ### Formats
+0. **Single** (1 frame). The default, everyday story: one strong image, one sentence, the link. Model photographs on black, a construction drawing on white, a night image. Most weeks are three Singles and nothing else. It takes one command to make and one minute to post.
 1. **Project** (6–8 frames). Image hook with no text → title card → one sentence from the website text → key drawing → second sentence → second drawing → atmosphere image → end card. Tuesday.
 2. **Thermal Notes NN** (5–7). Series card → section → section close-up → climate numbers → one sentence on a single climate device → evidence → end. The numbered series is the account's spine; keep the numbering unbroken. Thursday.
 3. **Drawing, slowly** (4–6). Title card → one long drawing panned in 3–4 steps → one sentence → end. Weekend.
@@ -73,7 +79,8 @@ The climate line is MTGRP's signature, and nobody else does it. The website alre
 7. **Reshare** (1). When tagged: add one line saying what it is and who made it.
 
 ### Rhythm
-- Two or three sets a week, at most one a day. Leaving a week empty is better than posting filler.
+- Base rhythm: three Singles a week (Tuesday, Thursday, Saturday). At most one longer set a week (Project, Thermal Notes, Drawing slowly), when there is something worth the length. Leaving a week empty is better than posting filler.
+- Run a project for a week of Singles: three angles on one idea (the model, the detail, the climate) work better than three unrelated projects.
 - Pair each feed post with a Project set the same evening.
 - Starting times: 18:30–20:00 CET (19:30–21:00 in Beirut), which reaches Madrid, Milan, Zurich and Beirut at once. This is a starting guess. Replace it with what `log.csv` shows after about eight sets.
 - Highlights are the permanent index: **Projects**, **Thermal Notes**, **Drawings**, **Results**. Four at most. Add every set to one.
@@ -88,7 +95,9 @@ The climate line is MTGRP's signature, and nobody else does it. The website alre
 
 ### Images
 Order of preference: photographs of built work, construction or prototypes → physical models → construction drawings → sections and plans → site drawings → quiet renders (no posed stock people) → busy lifestyle renders (avoid).
-- Full-bleed frames carry no text. Text frames carry no image. One idea per frame.
+- Every story carries the link: printed on Single frames and end cards, with a link sticker placed over it in the app. The brief always lists the sticker.
+- Text sits on an image only in a Single, and only on the image's empty part (black studio background, sky, white paper). Everywhere else, full-bleed frames carry no text. One idea per frame.
+- Model photographs are the strongest material this account has: photograph every physical model on black or white, plinth in view. For projects without a model, a white-model render from the 3D file can stand in, credited as a visualisation. Never generate model images or any project imagery with AI tools.
 - Drawings sit on white. Colour only where it carries information.
 - Never present a render as a photograph. Never use AI-generated imagery as the studio's design or as built work.
 - Identifiable people in real photographs, site workers included, need consent (GDPR / Swiss FADP).
@@ -105,6 +114,10 @@ Order of preference: photographs of built work, construction or prototypes → p
 
 ### Competitions
 Never show an entry before the competition's results are public, and check each competition's rules on anonymity and publication first. When in doubt, ask.
+
+## Posting
+Posting is manual by default, for one reason: Meta's Content Publishing API can publish Stories (Business accounts only) but cannot add link stickers, and every story here carries a clickable link. So the user posts each frame from their phone and places the link sticker over the printed address, about a minute per story. Meta Business Suite can schedule a week of Stories in one sitting.
+If the studio ever prefers automation over the clickable link: it needs a Business account, a Meta developer app with the `instagram_business_content_publish` permission, an access token saved with request_credential (never in a file or in chat), network access to graph.instagram.com, and each frame as a JPEG at a public URL. The cap is 50 API posts per 24 hours. Do not set this up without the user asking for it.
 
 ## Learning from Insights
 After a set expires, ask the user for its Insights (open the story in the archive, then Insights) and add a row to `stories/log.csv`:

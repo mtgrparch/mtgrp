@@ -26,6 +26,12 @@ Frame types (see .claude/skills/mtgrp-stories/SKILL.md for when to use each):
     climate  the project's climate as numbers                  label
     end      project page address + space for the link sticker
     cover    Highlight cover                                   text
+    single   one image, one sentence, the link: the everyday story
+             src, text, label, width, y, bg, focus, text_at, link
+
+One-line single story:
+    python stories/render.py --single p15 --src stories/media/a-stone-in-the-garden-model.jpg \\
+        --text "Every stone is numbered and set in lime." --width 1240 --y 700
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -253,8 +259,64 @@ def f_cover(fr, p):
     draw_text(d, ((W - measure(fr['text'], f)) / 2, H / 2 + f[0].size * 0.3), fr['text'], f)
     return [c]
 
+def contrast(c, box):
+    """White or ink, whichever reads on the part of the frame inside box."""
+    x0, y0, x1, y1 = (max(0, round(v)) for v in box)
+    region = c.crop((x0, y0, min(x1, W), min(y1, H))).convert('L').resize((32, 32))
+    mean = sum(region.tobytes()) / 1024
+    return PAPER if mean < 140 else INK
+
+def link_url(fr, p):
+    return fr.get('link') or (f"mtgrp.xyz/projects/{p['slug']}/" if p else 'mtgrp.xyz')
+
+def f_single(fr, p):
+    """One image, one sentence, the link. The everyday story.
+    The image keeps its proportions; the space around it is filled by stretching
+    its own edge rows (bg 'extend', for studio photos on black or white) or with a colour."""
+    im = load(fr['src'], fr.get('box'))
+    width = fr.get('width', W)
+    s = width / im.width; warn_soft(fr['src'], s)
+    im = im.resize((width, round(im.height * s)), Image.LANCZOS)
+    if im.width > W:  # crop the sides around the focus
+        fx = fr.get('focus', [0.5, 0.5])[0]
+        x = min(max(round(fx * im.width - W / 2), 0), im.width - W)
+        im = im.crop((x, 0, x + W, im.height))
+    y = fr.get('y', 620)
+    bg = fr.get('bg', 'extend')
+    if bg == 'extend' and im.width == W:
+        c = Image.new('RGB', (W, H))
+        if y > 0: c.paste(im.crop((0, 0, W, 1)).resize((W, y)), (0, 0))
+        bottom = y + im.height
+        if bottom < H: c.paste(im.crop((0, im.height - 1, W, im.height)).resize((W, H - bottom)), (0, bottom))
+    else:
+        colour = {'extend': PAPER, 'white': PAPER, 'black': (0, 0, 0)}.get(bg, tuple(bg) if isinstance(bg, list) else PAPER)
+        c = Image.new('RGB', (W, H), colour)
+    c.paste(im, ((W - im.width) // 2, y))
+    d = ImageDraw.Draw(c)
+    # Label + one sentence, top of the safe area (or bottom, with text_at: "bottom").
+    fb = font('serif', fr.get('size', 54), italic=fr.get('italic', False))
+    lh = round(fb[0].size * 1.3)
+    lines = wrap(fr.get('text', ''), fb, W - 2 * MARGIN) if fr.get('text') else []
+    label = fr.get('label', p['title'] if p else None)
+    block = (70 if label else 0) + len(lines) * lh
+    ty = SAFE_TOP + 60 if fr.get('text_at', 'top') == 'top' else SAFE_BOTTOM - 120 - block
+    ink = contrast(c, (MARGIN, ty - 40, W - MARGIN, ty + block))
+    if label: label_text(d, (MARGIN, ty), label, fill=ink); ty += 70
+    ty += round(fb[0].size * 0.75)
+    for ln in lines: draw_text(d, (MARGIN, ty), ln, fb, fill=ink); ty += lh
+    # The link, printed so it can be read even before the sticker goes on top of it.
+    # Two short lines, like a museum label, so it stays on one surface of the image.
+    if fr.get('link') is not False:
+        url = link_url(fr, p).rstrip('/'); fl = font('sans', 32, 600)
+        parts = url.split('/projects/')
+        rows = [parts[0] + '/projects/', parts[1]] if len(parts) == 2 else [url]
+        uy = fr.get('link_y', SAFE_BOTTOM - 30) - 46 * (len(rows) - 1)
+        ink = contrast(c, (MARGIN, uy - 40, MARGIN + max(measure(r, fl) for r in rows), uy + 46 * len(rows)))
+        for r in rows: draw_text(d, (MARGIN, uy), r, fl, fill=ink); uy += 46
+    return [c]
+
 TYPES = dict(full=f_full, fit=f_fit, pan=f_pan, title=f_title, text=f_text,
-             climate=f_climate, end=f_end, cover=f_cover)
+             climate=f_climate, end=f_end, cover=f_cover, single=f_single)
 STICKER_ZONE = (MARGIN, 1180, W - MARGIN, 1400)  # where the end card leaves room for the link sticker
 
 def guides(im, kind):
@@ -274,9 +336,13 @@ def brief(spec, files, p):
         what = {'title': lambda: fr.get('title') or (p or {}).get('title', ''), 'end': lambda: 'link card',
                 'climate': lambda: 'climate numbers'}.get(fr['type'], lambda: fr.get('src') or fr.get('text', '')[:60])()
         out.append(f"{i}. `{fname}`: {fr['type']}, {what}")
-    if s.get('stickers'):
-        out += ['', '## Add in the Instagram app', '']
-        out += [f"- Frame {st['frame']}: {st['type']} sticker, {st['value']}" for st in s['stickers']]
+    stickers = list(s.get('stickers', []))
+    if not any(st['type'] == 'link' for st in stickers):  # every set carries the link
+        url = f"https://www.mtgrp.xyz/projects/{p['slug']}/" if p else 'https://www.mtgrp.xyz/'
+        where = ', over the printed address' if files[-1][1]['type'] == 'single' else ''
+        stickers.append({'frame': len(files), 'type': 'link', 'value': f'{url} (label: Project){where}'})
+    out += ['', '## Add in the Instagram app', '']
+    out += [f"- Frame {st['frame']}: {st['type']} sticker, {st['value']}" for st in stickers]
     if spec.get('confirm'):
         out += ['', '## Confirm before posting', ''] + [f'- [ ] {c}' for c in spec['confirm']]
     if p: out += ['', f"Project page: https://www.mtgrp.xyz/projects/{p['slug']}/"]
@@ -308,7 +374,30 @@ if __name__ == '__main__':
     ap.add_argument('sets', nargs='*', help='story set JSON files')
     ap.add_argument('--all', action='store_true', help='render every set in stories/sets/')
     ap.add_argument('--guides', action='store_true', help='also write frames with the unsafe zones marked')
+    q = ap.add_argument_group('one-line single story (writes the set file, then renders it)')
+    q.add_argument('--single', metavar='PROJECT_ID', help='project id from script.js, e.g. p15')
+    q.add_argument('--src', help='photos/<id> name (p15-17) or a path, e.g. stories/media/model.jpg')
+    q.add_argument('--text', help='the one sentence')
+    q.add_argument('--name', default='single', help='short name for the set file')
+    q.add_argument('--width', type=int, help='image width in px (default 1080; wider crops the sides)')
+    q.add_argument('--y', type=int, help='top of the image in px (default 620)')
+    q.add_argument('--bg', help="'extend' (default), 'white' or 'black'")
     a = ap.parse_args()
+    if a.single:
+        import datetime
+        if not (a.src and a.text): ap.error('--single needs --src and --text')
+        p = project(a.single)
+        fr = {'type': 'single', 'src': a.src, 'text': a.text}
+        for k in ('width', 'y', 'bg'):
+            if getattr(a, k) is not None: fr[k] = getattr(a, k)
+        name = f"{datetime.date.today():%Y-%m-%d}-{p['slug']}-{a.name}"
+        spec = {'set': name, 'project': a.single, 'strategy': {
+                    'objective': 'One image, one sentence, the link: keep the project in view between longer sets.',
+                    'highlight': 'Projects', 'measure': 'Link taps, replies, shares.'},
+                'frames': [fr]}
+        path = STORIES / 'sets' / f'{name}.json'
+        path.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + '\n')
+        a.sets = [path]
     sets = sorted((STORIES / 'sets').glob('*.json')) if a.all else a.sets
     if not sets: ap.error('give a set file or --all')
     for s in sets: render(s, a.guides)

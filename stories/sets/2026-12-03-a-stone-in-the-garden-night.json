@@ -1,0 +1,20 @@
+{
+  "set": "2026-12-03-a-stone-in-the-garden-night",
+  "project": "p15",
+  "strategy": {
+    "objective": "One image, one sentence, the link: keep the project in view between longer sets.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "frames": [
+    {
+      "type": "single",
+      "src": "p15-20",
+      "text": "The stone keeps the rooms cool by day and gives its heat back to the night breeze from the sea.",
+      "y": -140
+    }
+  ],
+  "confirm": [
+    "This is a render; it is not presented as a photograph."
+  ]
+}

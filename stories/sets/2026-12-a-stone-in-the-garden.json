@@ -5,28 +5,77 @@
     "objective": "Make the stone frame the thing people remember about MTGRP: reclaimed first, numbered, set in lime, demountable. Circularity shown as a way of building, not claimed as a value.",
     "audience": "Peers and editors who follow reuse and stone construction; competition juries; the two collaborators, who will reshare.",
     "why_now": "Newest project on the website, and the strongest argument in the portfolio for this audience.",
-    "hook": "Frame 1 is the night image with no text: the stone lit from inside. Frame 2 names it.",
-    "when": "Tuesday, 19:00 CET (20:00 in Beirut). Same evening as the feed post if there is one.",
+    "hook": "Frame 1 is the model on its plinth, with no text. Frame 2 names it.",
+    "when": "With the feed post that launches the project; until then the three single stories carry it.",
     "highlight": "Projects",
     "measure": "Completion (reach on frame 8 / reach on frame 1), link taps on frame 8, reshares by the collaborators.",
     "stickers": [
-      {"frame": 2, "type": "mention", "value": "the two collaborators, Christina Karam and Perla Makhoul (their handles)"},
-      {"frame": 8, "type": "link", "value": "https://www.mtgrp.xyz/projects/a-stone-in-the-garden/ (label: Project)"}
+      {
+        "frame": 2,
+        "type": "mention",
+        "value": "the two collaborators, Christina Karam and Perla Makhoul (their handles)"
+      },
+      {
+        "frame": 8,
+        "type": "link",
+        "value": "https://www.mtgrp.xyz/projects/a-stone-in-the-garden/ (label: Project)"
+      }
     ]
   },
   "confirm": [
     "Year of the competition (not on the website; left off the title card).",
     "Frame 4 label: is this drawing the pier, band and slab? Change the label if not.",
-    "p15-17 is only 578 px wide. A larger export of the same drawing would make frame 4 sharper."
+    "p15-17 is only 578 px wide. A larger export of the same drawing would make frame 4 sharper.",
+    "The model photo: physical model or a visualisation? Credit the photographer or the visualiser in the brief and on the website."
   ],
   "frames": [
-    {"type": "full", "src": "p15-20", "focus": [0.5, 0.55]},
-    {"type": "title", "alt": "Khan El Basatin", "lines": ["Hotel, 56 keys · {place}", "{status}", "{climate}"]},
-    {"type": "text", "label": "The order of stone", "text": "Stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed."},
-    {"type": "fit", "src": "p15-17", "margin": 220, "label": "Frame detail, exploded axonometry"},
-    {"type": "text", "text": "Every stone is numbered and set in lime, so the frame can be taken apart again."},
-    {"type": "fit", "src": "p15-18", "label": "Facade section"},
-    {"type": "full", "src": "p15-02", "focus": [0.4, 0.5]},
-    {"type": "end"}
+    {
+      "type": "single",
+      "src": "stories/media/a-stone-in-the-garden-model.jpg",
+      "width": 1240,
+      "y": 520,
+      "label": "",
+      "link": false
+    },
+    {
+      "type": "title",
+      "alt": "Khan El Basatin",
+      "lines": [
+        "Hotel, 56 keys · {place}",
+        "{status}",
+        "{climate}"
+      ]
+    },
+    {
+      "type": "text",
+      "label": "The order of stone",
+      "text": "Stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed."
+    },
+    {
+      "type": "fit",
+      "src": "p15-17",
+      "margin": 220,
+      "label": "Frame detail, exploded axonometry"
+    },
+    {
+      "type": "text",
+      "text": "Every stone is numbered and set in lime, so the frame can be taken apart again."
+    },
+    {
+      "type": "fit",
+      "src": "p15-18",
+      "label": "Facade section"
+    },
+    {
+      "type": "full",
+      "src": "p15-02",
+      "focus": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "type": "end"
+    }
   ]
 }
