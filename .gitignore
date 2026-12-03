@@ -1,0 +1,2 @@
+# Rendered story frames: regenerate with python stories/render.py --all
+stories/out/

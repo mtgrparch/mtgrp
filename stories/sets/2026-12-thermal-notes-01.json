@@ -1,0 +1,71 @@
+{
+  "set": "2026-12-thermal-notes-01",
+  "project": "p14",
+  "strategy": {
+    "objective": "Open the Thermal Notes series: one project, one climate device, read through a section. The series is what makes the account recognisably MTGRP's.",
+    "audience": "Architects and students who save sections; clients in Lebanon thinking about building without air conditioning.",
+    "why_now": "The house in Ghazir is ongoing, so the series can follow it to site later.",
+    "hook": "A plain series card, then the section, then a close-up where the air arrows can be read. The numbers on frame 4 are the part people screenshot.",
+    "when": "Thursday, 19:00 CET (20:00 in Beirut).",
+    "highlight": "Thermal Notes",
+    "measure": "Back taps on frames 2 and 3 (people re-reading the section), shares to DMs, saves of the follow-up feed post.",
+    "stickers": [
+      {
+        "frame": 7,
+        "type": "link",
+        "value": "https://www.mtgrp.xyz/projects/a-well-tempered-house/ (label: Project)"
+      }
+    ]
+  },
+  "confirm": [
+    "Frame 5 wording with Andrew: does it describe how the house works? The section's arrows show air rising and leaving; adjust if the strategy is different.",
+    "Is the client happy for an ongoing private house to be shown? (No address or identifying view is used.)"
+  ],
+  "frames": [
+    {
+      "type": "title",
+      "series": "Thermal Notes 01"
+    },
+    {
+      "type": "fit",
+      "src": "p14-05",
+      "box": [
+        0.0,
+        0.15,
+        1.0,
+        0.92
+      ],
+      "margin": 40,
+      "label": "Section"
+    },
+    {
+      "type": "fit",
+      "src": "p14-05",
+      "box": [
+        0.18,
+        0.2,
+        0.7,
+        0.6
+      ],
+      "margin": 0,
+      "label": "Section, detail"
+    },
+    {
+      "type": "climate",
+      "label": "Thermal Notes 01"
+    },
+    {
+      "type": "text",
+      "text": "Deep thermal walls carry the house and hold its climate. In summer, mass and moving air keep it cool; in winter, the low sun warms it."
+    },
+    {
+      "type": "fit",
+      "src": "p14-11",
+      "margin": 0,
+      "label": "Interior"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}
