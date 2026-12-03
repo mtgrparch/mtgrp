@@ -119,6 +119,7 @@ def check_orphans(text, f, width):
 def wrap(text, f, width):
     lines = []
     for para in text.split('\n'):
+        para = para[::-1].replace(' ', '\u00a0', 1)[::-1] if para.count(' ') > 2 else para  # no single word alone on the last line
         line = ''
         for word in para.split(' '):
             test = (line + ' ' + word).strip()

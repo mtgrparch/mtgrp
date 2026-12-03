@@ -48,8 +48,8 @@
     },
     {
       "type": "text",
-      "label": "",
-      "text": "We start with the city’s old stone, and the blocks the quarry turns away. New stone comes last."
+      "label": "The order of stone",
+      "text": "Stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed."
     },
     {
       "type": "fit",
@@ -59,7 +59,7 @@
     },
     {
       "type": "text",
-      "text": "Every stone has a number. The lime is soft enough to let it go."
+      "text": "Every stone is numbered and set in lime, so the frame can be taken apart again."
     },
     {
       "type": "fit",

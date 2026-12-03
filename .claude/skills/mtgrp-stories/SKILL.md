@@ -117,7 +117,7 @@ These constructions make text read as machine-written. Never use them:
 - em dashes; rhetorical questions; openings like "Here," or "At its heart";
 - abstract nouns doing the work: logic, presence, relation, dialogue, threshold, negotiate, framework, interface, gesture, narrative, identity, experience, sense of.
 
-Do not lift sentences from the website. Some project texts were drafted in Claude sessions and read that way (*A Stone in the Garden* is one). Take the facts from the website and write the sentence fresh.
+The studio prefers its website sentences (decided December 2026). Use them as written, and shorten one only when a frame truly needs it. Write a new sentence only where the website has none, and match the website's register. The rules above apply to those new sentences, never to the website's own lines.
 
 ### Images
 Order of preference: photographs of built work, construction or prototypes → physical models → construction drawings → sections and plans → site drawings → quiet renders (no posed stock people) → busy lifestyle renders (avoid).
