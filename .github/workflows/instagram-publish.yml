@@ -1,0 +1,54 @@
+# Publishes approved Instagram feed posts and reels at their time.
+#
+# Does nothing until it is set up (stories/README.md, "Publishing by itself"):
+#   • repository variable  IG_USER_ID      the Instagram professional account's id
+#   • repository secret    IG_ACCESS_TOKEN a long-lived token with content publishing permission
+#   • repository variable  CONTENT_REF     the branch the approved posts are pushed to
+#                                          (leave unset to use main)
+#   • optional variable    IG_GRAPH_HOST   graph.facebook.com when the token comes from Facebook login
+#
+# Only posts approved with `python stories/render.py --approve` exist in
+# stories/publish/, so nothing unapproved can go out. Stories are not published
+# here: the API cannot add a link sticker.
+#
+# Scheduled runs can start some minutes late when GitHub is busy; a post more than
+# 12 hours late is skipped and reported instead of going out at the wrong time.
+
+name: Instagram publish
+
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would be sent'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.IG_USER_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ vars.CONTENT_REF || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish what is due
+        env:
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run --check-urls' || '' }}
+        run: python stories/publish.py run $DRY

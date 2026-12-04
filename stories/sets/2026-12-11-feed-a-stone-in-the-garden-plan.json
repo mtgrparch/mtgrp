@@ -1,0 +1,30 @@
+{
+  "set": "2026-12-11-feed-a-stone-in-the-garden-plan",
+  "format": "feed",
+  "project": "p15",
+  "publish_at": "2026-12-11T12:30:00+01:00",
+  "strategy": {
+    "objective": "One drawing, one sentence: the plate that closes the project week on the grid.",
+    "when": "Friday 12:30 CET: the second time slot in the four-week test.",
+    "measure": "Saves per reach against Tuesday's carousel."
+  },
+  "caption": [
+    "{title}, Tripoli. Every stone is numbered and set in lime, so the frame can be taken apart again.",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "limestone"
+  ],
+  "confirm": [
+    "p15-14: which plan is this (ground floor with its paving, or the roof)? The label says only \"Plan\" until you say."
+  ],
+  "frames": [
+    {
+      "type": "fit",
+      "src": "p15-14",
+      "label": "Plan",
+      "alt": "Plan drawing in which every stone is drawn: the frame's outline and the paving around it made of hundreds of individual limestone blocks in warm beige."
+    }
+  ]
+}

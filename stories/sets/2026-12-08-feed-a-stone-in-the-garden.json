@@ -1,0 +1,103 @@
+{
+  "set": "2026-12-08-feed-a-stone-in-the-garden",
+  "format": "feed",
+  "project": "p15",
+  "publish_at": "2026-12-08T18:30:00+01:00",
+  "strategy": {
+    "objective": "Launch the project on the grid: the stone frame, reclaimed, numbered, set in lime, taken apart again.",
+    "audience": "Architects, editors and juries who follow stone and reuse; Tripoli and the Lebanese diaspora.",
+    "hook": "Slide 1 is the model, slide 2 the building in its street. Instagram shows slide 2 again to people who scrolled past slide 1.",
+    "when": "Tuesday 18:30 CET (19:30 Beirut). The launch story set follows at 19:30 CET.",
+    "measure": "Saves and shares per reach at 48 hours; profile visits; follows from the post."
+  },
+  "caption": [
+    "{title}. Khan El Basatin (خان البساتين), a hotel of fifty-six keys in Tripoli, Lebanon.",
+    "The building is a load-bearing frame of Lebanese limestone, piers and bands laid rather than clad. Stone reclaimed from the city first, then the blocks the quarry refuses, and only then new stone from the nearest bed. Every stone is numbered and set in lime, so the frame can be taken apart again.",
+    "The ground floor, with its lobby, café and restaurant, belongs to the city and opens onto a restored orchard of olive, carob, bitter orange and pomegranate.",
+    "{status} · {size} · {coords} · {temps}",
+    "Team: {team}\nWith {collaborators}",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "limestone",
+    "lebanon"
+  ],
+  "collaborators": [],
+  "confirm": [
+    "Credit lines: who made and who photographed the model, and who made the visualisations? (Left out of the caption if in-house.)",
+    "Arabic name خان البساتين checked by one of you."
+  ],
+  "wishes": [
+    "Instagram handles of Christina Karam and Perla Makhoul: they can be invited as collaborators, so the post also appears on their profiles."
+  ],
+  "frames": [
+    {
+      "type": "single",
+      "src": "stories/media/a-stone-in-the-garden-model.jpg",
+      "width": 1240,
+      "y": 250,
+      "label": "",
+      "hud": false,
+      "alt": "White model of the hotel on a plinth, against black: a grid of stone piers and bands, the upper floors stepping back, the ground floor an open row of piers."
+    },
+    {
+      "type": "full",
+      "src": "p15-01",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": "Visualisation of the hotel from the street in Tripoli: a tall frame of pale limestone with deep-set windows, olive trees and flowering shrubs at its foot."
+    },
+    {
+      "type": "fit",
+      "src": "p15-12",
+      "label": "Elevation",
+      "alt": "Line drawing in elevation: an old stone house with arched windows; the same house with its stones lifting into a slender frame; the finished stone frame beside trees."
+    },
+    {
+      "type": "fit",
+      "src": "p15-17",
+      "label": "Frame",
+      "margin": 180,
+      "alt": "Exploded axonometric drawing of the frame: two limestone piers, a stone band and a floor slab, with a glazed panel set behind the piers."
+    },
+    {
+      "type": "fit",
+      "src": "p15-18",
+      "label": "Facade section",
+      "alt": "Facade section and elevation side by side: the stone frame floor by floor, with the glass set deep behind the piers."
+    },
+    {
+      "type": "fit",
+      "src": "p15-13",
+      "label": "Ground floor",
+      "alt": "Ground floor plan: the hotel on its plot, surrounded by the orchard, trees drawn as coloured circles."
+    },
+    {
+      "type": "fit",
+      "src": "p15-15",
+      "label": "Typical floor",
+      "alt": "Typical floor plan: guest rooms on both sides of a central corridor, two stair cores, in the plot's irregular outline."
+    },
+    {
+      "type": "full",
+      "src": "p15-07",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": "Visualisation of a guest corridor: plastered walls, wooden doors with room numbers, a long rug, daylight at the far end."
+    },
+    {
+      "type": "full",
+      "src": "p15-20",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": "Visualisation at night: the hotel lit from within, its stone frame reflected on a wet street."
+    }
+  ]
+}

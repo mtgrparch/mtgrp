@@ -1,0 +1,18 @@
+{
+  "set": "2026-12-12-a-stone-in-the-garden-orchard",
+  "project": "p15",
+  "strategy": {
+    "objective": "One image, one sentence, the link: the orchard, the part of the project the city keeps.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "frames": [
+    {
+      "type": "single",
+      "src": "p15-13",
+      "bg": "white",
+      "y": 700,
+      "text": "The ground floor, with its lobby, café and restaurant, belongs to the city and opens onto a restored orchard of olive, carob, bitter orange and pomegranate."
+    }
+  ]
+}

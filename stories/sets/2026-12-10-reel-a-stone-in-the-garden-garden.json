@@ -1,0 +1,40 @@
+{
+  "set": "2026-12-10-reel-a-stone-in-the-garden-garden",
+  "format": "reel",
+  "project": "p15",
+  "publish_at": "2026-12-10T18:30:00+01:00",
+  "trial": true,
+  "strategy": {
+    "objective": "Reach people who do not follow us yet: a trial reel is shown to non-followers first and stays off the grid.",
+    "hook": "The drawing is already moving in the first second.",
+    "measure": "Views from non-followers, average watch time, shares; follows from the reel."
+  },
+  "caption": [
+    "{title}, Tripoli. The ground floor, with its lobby, café and restaurant, belongs to the city and opens onto a restored orchard of olive, carob, bitter orange and pomegranate.",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "landscapearchitecture"
+  ],
+  "cover_at": 1.5,
+  "frames": [
+    {
+      "type": "pan",
+      "src": "p15-19",
+      "band": 740,
+      "seconds": 14,
+      "label": "Garden section"
+    },
+    {
+      "type": "title",
+      "seconds": 3,
+      "alt": "Khan El Basatin",
+      "lines": [
+        "Hotel, 56 keys · {place}",
+        "{status}",
+        "{climate}"
+      ]
+    }
+  ]
+}

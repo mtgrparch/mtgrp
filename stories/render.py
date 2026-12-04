@@ -45,11 +45,31 @@ from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 ROOT = Path(__file__).resolve().parent.parent
 STORIES = ROOT / 'stories'
+# Three formats share the frame types. A story's top carries Instagram's progress
+# bar and name, its bottom the reply bar; a reel's bottom carries the caption and
+# its right edge the buttons. A feed post has nothing on top of it, but the profile
+# grid shows only its middle 3:4, so nothing must sit within 34 px of the sides.
+FORMATS = {
+    'story': dict(W=1080, H=1920, SAFE_TOP=250, SAFE_BOTTOM=1920 - 340, MARGIN=96),
+    'feed':  dict(W=1080, H=1350, SAFE_TOP=72, SAFE_BOTTOM=1350 - 72, MARGIN=72),
+    'reel':  dict(W=1080, H=1920, SAFE_TOP=250, SAFE_BOTTOM=1920 - 440, MARGIN=96),
+}
+FORMAT = 'story'
 W, H = 1080, 1920
-# Instagram draws the progress bar and account name over the top of a story,
-# and the reply bar over the bottom. Nothing that must be read goes there.
 SAFE_TOP, SAFE_BOTTOM = 250, H - 340
 MARGIN = 96
+
+def use_format(name):
+    global FORMAT, W, H, SAFE_TOP, SAFE_BOTTOM, MARGIN
+    if name not in FORMATS: sys.exit(f'Unknown format "{name}" (story, feed or reel)')
+    FORMAT = name
+    f = FORMATS[name]; W, H, SAFE_TOP, SAFE_BOTTOM, MARGIN = f['W'], f['H'], f['SAFE_TOP'], f['SAFE_BOTTOM'], f['MARGIN']
+
+# Everything the renderer notices on the way (soft images, busy readouts, words
+# left alone on a line) is collected here and reported by the check.
+NOTES = []
+def note(kind, msg):
+    NOTES.append((kind, msg)); print(f'  ! {msg}')
 INK, PAPER, GREY = (10, 10, 10), (255, 255, 255), (115, 115, 115)
 COUNTRIES = {'LB': 'Lebanon', 'CZ': 'Czech Republic', 'CH': 'Switzerland', 'ES': 'Spain',
              'RU': 'Russia', 'IT': 'Italy', 'CL': 'Chile'}
@@ -114,7 +134,7 @@ def check_orphans(text, f, width):
     for para in sentences(text).split('\n'):
         ls = wrap(para, f, width)
         if len(ls) > 1 and len(ls[-1].split()) == 1:
-            print(f'  ! "{ls[-1]}" sits alone on a line; shorten or rephrase: {para}')
+            note('orphan', f'"{ls[-1]}" sits alone on a line; shorten or rephrase: {para}')
 
 def wrap(text, f, width):
     lines = []
@@ -166,32 +186,43 @@ def hud_lines(p):
     m = re.match(r'(\d+)°([NS])\s*(\d+)°([EW])', coord or '')
     return [x for x in (m and f'{int(m[1])}°{m[2]} — {int(m[3])}°{m[4]}', hot and cold and f'T {hot} / {cold}') if x]
 
-def draw_hud(c, p, at='bottom'):
+def draw_hud(c, p, at='bottom', y=None):
     """Small readout like the website's HUD: bottom right, level with the printed link,
-    or (at='top') top right, level with the project name."""
+    (at='top') top right, level with the project name, or (at='left') left-aligned
+    from baseline y, for reels, whose right edge carries Instagram's buttons."""
     lines = hud_lines(p)
     if not lines: return
     d = ImageDraw.Draw(c); f = mono(26); tr = round(26 * 0.16)
-    y = SAFE_TOP + 60 if at == 'top' else SAFE_BOTTOM - 30 - 46 * (len(lines) - 1)
-    box = (W - MARGIN - max(measure(ln, f, tracking=tr) for ln in lines), y - 30, W - MARGIN, y + 46 * len(lines) - 30)
+    if y is None: y = SAFE_TOP + 60 if at == 'top' else SAFE_BOTTOM - 30 - 46 * (len(lines) - 1)
+    widest = max(measure(ln, f, tracking=tr) for ln in lines)
+    x0 = MARGIN if at == 'left' else W - MARGIN - widest
+    box = (x0, y - 30, x0 + widest, y + 46 * len(lines) - 30)
     if ImageStat.Stat(c.crop(box).convert('L')).stddev[0] > 45:
-        print('  ! the readout sits on a busy part of the image; check it, or set "hud": false on this frame')
+        note('busy', 'the readout sits on a busy part of the image; check it, or set "hud": false on this frame')
     for ln in lines:
         w = measure(ln, f, tracking=tr)
-        x = W - MARGIN - w
-        draw_text(d, (x, y), ln, f, fill=contrast(c, (x, y - 30, W - MARGIN, y + 8)), tracking=tr); y += 46
+        x = MARGIN if at == 'left' else W - MARGIN - w
+        draw_text(d, (x, y), ln, f, fill=contrast(c, (x, y - 30, x + w, y + 8)), tracking=tr); y += 46
 
 # ── Images ──
 def load(src, box=None):
     path = ROOT / 'photos' / f'{src}.webp' if re.fullmatch(r'p\w+-\d+', src) else ROOT / src
-    im = Image.open(path).convert('RGB')
+    raw = Image.open(path)
+    icc = raw.info.get('icc_profile')
+    im = raw.convert('RGB')
+    if icc:  # Instagram expects sRGB; convert anything else (Display P3, Adobe RGB) rather than let it shift
+        from PIL import ImageCms; import io
+        prof = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+        if 'srgb' not in ImageCms.getProfileDescription(prof).lower():
+            im = ImageCms.profileToProfile(im, prof, ImageCms.createProfile('sRGB'), outputMode='RGB')
     if box:  # fractions of the image: [left, top, right, bottom]
         w, h = im.size
         im = im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
     return im
 
+MAX_SCALE = 1.35  # beyond this an enlarged image looks soft on a phone
 def warn_soft(src, scale):
-    if scale > 1.35: print(f'  ! {src} is enlarged {scale:.1f}x and will look soft; ask for a larger export')
+    if scale > MAX_SCALE: note('soft', f'{src} is enlarged {scale:.1f}x and will look soft; ask for a larger export')
 
 def blank(): return Image.new('RGB', (W, H), PAPER)
 
@@ -206,15 +237,21 @@ def f_full(fr, p):
     return [im.crop((x, y, x + W, y + H))]
 
 def f_fit(fr, p):
+    """A drawing on white. In the feed it is a plate: the label always sits on the
+    same baseline as the readout's last line, so it stays put as the carousel is swiped."""
     c = blank(); d = ImageDraw.Draw(c)
     im = load(fr['src'], fr.get('box'))
-    top, bottom = SAFE_TOP + 40, SAFE_BOTTOM - (150 if fr.get('label') else 40)
+    plate = FORMAT == 'feed'
+    top = SAFE_TOP + (0 if plate else 40)
+    bottom = SAFE_BOTTOM - (150 if plate or fr.get('label') else 40)
     m = fr.get('margin', MARGIN)
-    s = min((W - 2 * m) / im.width, (bottom - top) / im.height); warn_soft(fr['src'], s)
+    s = min((W - 2 * m) / im.width, (bottom - top) / im.height)
+    s = min(s, fr.get('max_scale', MAX_SCALE))  # smaller and sharp rather than large and soft
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     x, y = (W - im.width) // 2, top + (bottom - top - im.height) // 2
     c.paste(im, (x, y))
-    if fr.get('label'): label_text(d, (max(MARGIN, x), y + im.height + 70), fr['label'])
+    if fr.get('label'):
+        label_text(d, (MARGIN, SAFE_BOTTOM - 30) if plate else (max(MARGIN, x), y + im.height + 70), fr['label'])
     return [c]
 
 def f_pan(fr, p):
@@ -223,7 +260,7 @@ def f_pan(fr, p):
     s = band / im.height; warn_soft(fr['src'], s)
     im = im.resize((round(im.width * s), band), Image.LANCZOS)
     steps = fr.get('steps', 3)
-    if im.width < W * 1.3: print(f"  ! {fr['src']} is too short for a pan; use 'fit' instead")
+    if im.width < W * 1.3: note('pan', f"{fr['src']} is too short for a pan; use 'fit' instead")
     y = SAFE_TOP + (SAFE_BOTTOM - SAFE_TOP - band) // 2 - 40
     frames = []
     for i in range(steps):
@@ -317,7 +354,8 @@ def contrast(c, box):
     return PAPER if mean < 140 else INK
 
 def link_url(fr, p):
-    return fr.get('link') or (f"mtgrp.xyz/projects/{p['slug']}/" if p else 'mtgrp.xyz')
+    l = fr.get('link')
+    return l if isinstance(l, str) else (f"mtgrp.xyz/projects/{p['slug']}/" if p else 'mtgrp.xyz')
 
 def f_single(fr, p):
     """One image, one sentence, the link. The everyday story.
@@ -348,7 +386,7 @@ def f_single(fr, p):
     lh = round(fb[0].size * 1.3)
     if fr.get('text'): check_orphans(fr['text'], fb, W - 2 * MARGIN)
     lines = wrap(sentences(fr['text']), fb, W - 2 * MARGIN) if fr.get('text') else []
-    label = fr.get('label', p['title'] if p else None)
+    label = fr.get('label', p['title'] if p and FORMAT == 'story' else None)
     block = (70 if label else 0) + len(lines) * lh
     ty = SAFE_TOP + 60 if fr.get('text_at', 'top') == 'top' else SAFE_BOTTOM - 120 - block
     ink = contrast(c, (MARGIN, ty - 40, W - MARGIN, ty + block))
@@ -358,7 +396,7 @@ def f_single(fr, p):
     for ln in lines: draw_text(d, (MARGIN, ty), ln, fb, fill=ink); ty += lh
     # The link, printed so it can be read even before the sticker goes on top of it.
     # Two short lines, like a museum label, so it stays on one surface of the image.
-    if fr.get('link') is not False:
+    if fr.get('link', FORMAT == 'story') is not False:  # feed images carry no address; the caption does
         url = link_url(fr, p).rstrip('/'); fl = font('sans', 32, 600)
         parts = url.split('/projects/')
         rows = [parts[0] + '/projects/', parts[1]] if len(parts) == 2 else [url]
@@ -377,59 +415,289 @@ def guides(im, kind):
     if kind == 'end': d.rectangle(STICKER_ZONE, outline=(255, 0, 0, 200), width=4)
     return Image.alpha_composite(g, o).convert('RGB')
 
-def brief(spec, files, p):
+# ── Captions (feed posts and reels) ──
+# A caption is a list of paragraphs. {placeholders} are filled from script.js; a
+# paragraph whose placeholder is empty (no collaborators, say) is left out.
+DEFAULT_CAPTION = ['{title}. {kind}, {place}.', '{status}.',
+                   'Team: {team}\nWith {collaborators}', '{link}']
+
+def handles():
+    """Instagram handles of collaborators, filled in as the team sends them."""
+    f = STORIES / 'handles.json'
+    return json.loads(f.read_text()) if f.exists() else {}
+
+def names(lst, at=False):
+    h = handles() if at else {}
+    lst = [h.get(n) or n for n in (lst or [])]
+    return ' and '.join(lst) if len(lst) < 3 else ', '.join(lst[:-1]) + ' and ' + lst[-1]
+
+def facts(p):
+    if not p: return {}
+    m = re.match(r'(\d+)°([NS])\s*(\d+)°([EW])', info(p, 'Coordinates') or '')
+    cold, hot = info(p, 'Avg Cold'), info(p, 'Avg Hot')
+    return dict(title=p['title'], kind=p.get('subtitle', '').split(' — ')[0], place=place(p) or '',
+                status=info(p, 'Status') or '', size=(info(p, 'Size') or '').replace(' m²', ' m²'),
+                team=names(info(p, 'Team')), collaborators=names(info(p, 'Collaborators'), at=True),
+                coords=f'{int(m[1])}°{m[2]} {int(m[3])}°{m[4]}' if m else '',
+                temps=f"{cold.replace('°C', '')}–{hot}" if cold and hot else '',
+                link=f"mtgrp.xyz/projects/{p['slug']}")
+
+def caption(spec, p):
+    f = facts(p); paras = []
+    for para in spec.get('caption', DEFAULT_CAPTION):
+        lines = []
+        for ln in para.split('\n'):
+            keys = re.findall(r'\{(\w+)\}', ln)
+            for k in keys:
+                if k not in f: note('placeholder', f'{{{k}}} is not a fact the caption knows (one of: {", ".join(f)})')
+            if any(not f.get(k) for k in keys): continue  # a fact this project lacks: leave the line out
+            lines.append(ln.format(**f))
+        if lines: paras.append('\n'.join(lines))
+    tags = spec.get('hashtags', [])
+    if tags: paras.append(' '.join('#' + t.lstrip('#') for t in tags))
+    return '\n\n'.join(paras)
+
+# ── Check: what blocks approval, what only needs a look ──
+AVOID = ['stunning', 'iconic', 'seamless', 'seamlessly', 'nestled', 'harmonious', 'breathtaking', 'breathes new life',
+         'poetic', 'timeless', 'innovative', 'cutting-edge', 'elevate', 'elevates', 'curated', 'journey', 'oasis',
+         'sanctuary', 'in dialogue with', 'boasts', 'unique', 'vibrant']
+FEED_TYPES = ('full', 'fit', 'single', 'text')
+def norm(t): return re.sub(r'\s+', ' ', t.replace(' ', ' ').replace('’', "'")).strip().lower()
+
+def check(spec, p, frames, cap):
+    block, look = [], []
+    for kind, msg in NOTES:
+        (block if kind in ('pan', 'placeholder') or (kind == 'soft' and FORMAT != 'story') else look).append(msg)
+    block += [f'Open question: {c}' for c in spec.get('confirm', [])]
+    if FORMAT in ('feed', 'reel'):
+        import datetime
+        try:
+            when = datetime.datetime.fromisoformat(spec['publish_at'])
+            if when.tzinfo is None: raise ValueError
+        except (KeyError, ValueError):
+            block.append('publish_at is missing or has no time zone, e.g. "2026-12-08T18:30:00+01:00"')
+        if not cap: block.append('No caption.')
+        else:
+            if len(cap) > 2200: block.append(f'Caption is {len(cap)} characters; Instagram allows 2,200.')
+            tags = re.findall(r'(?<!\w)#\w+', cap)
+            if len(tags) > 5: block.append(f'{len(tags)} hashtags; Instagram allows 5. House rule: 3 at most.')
+            elif len(tags) > 3: look.append(f'{len(tags)} hashtags; house rule is 3 at most.')
+            if len(re.findall(r'(?<!\w)@[\w.]+', cap)) > 20: block.append('More than 20 @mentions.')
+            if re.search(r'[{}]|TODO|xxx|\?\?', cap, re.I): block.append('The caption has an unfilled placeholder.')
+            first = cap.split('\n')[0]
+            if len(first) > 125: look.append(f'First line is {len(first)} characters; about 125 show before "more".')
+    if FORMAT == 'feed':
+        if len(frames) > 10: look.append(f'{len(frames)} slides; keep a carousel to 10 or fewer.')
+        if len(frames) > 20: block.append('More than 20 slides.')
+        for i, (_, fr) in enumerate(frames, 1):
+            if fr['type'] not in FEED_TYPES: block.append(f"Slide {i}: '{fr['type']}' frames are made for stories, not the feed.")
+            if not fr.get('alt'): block.append(f'Slide {i}: no alt text.')
+    if len(spec.get('collaborators', [])) > 3: block.append('Instagram allows at most 3 collaborators on a post.')
+    if any(c.startswith('@') for c in spec.get('collaborators', [])): block.append('Collaborators are usernames without "@".')
+    # Words: every sentence that is not the website's own is held to the house rules.
+    site = norm((p or {}).get('desc', ''))
+    texts = [fr.get('text', '') for _, fr in frames] + [cap or '']
+    for t in texts:
+        for sent in re.split(r'(?<=[.!?])\s+|\n+', t):
+            sent = sent.strip()
+            if not sent or sent.startswith('#') or (site and norm(sent).rstrip('.') in site): continue
+            low = norm(sent)
+            for w in AVOID:
+                if re.search(r'(?<!\w)' + re.escape(w) + r'(?!\w)', low): block.append(f'"{w}" in: {sent}')
+            if '!' in sent: block.append(f'Exclamation mark in: {sent}')
+            if re.search('[\U0001F300-\U0001FAFF☀-➿]', sent): block.append(f'Emoji in: {sent}')
+    return block, look
+
+# ── Brief ──
+def brief(spec, files, p, cap=None, block=(), look=()):
     s = spec.get('strategy', {})
     out = [f"# {spec['set']}", '']
+    if spec.get('publish_at'): out.append(f"**Publishes:** {spec['publish_at']}  ")
     for k, name in [('objective', 'Objective'), ('audience', 'Audience'), ('why_now', 'Why now'),
                     ('hook', 'Hook'), ('when', 'When to post'), ('highlight', 'Highlight'), ('measure', 'Measure')]:
         if s.get(k): out.append(f'**{name}:** {s[k]}  ')
-    out += ['', '## Frames', '']
+    out += ['', '## Check', '']
+    out += ['Ready to approve.'] if not block else [f'- [ ] {b}' for b in block]
+    if look: out += ['', 'Worth a look:', ''] + [f'- {x}' for x in look]
+    out += ['', '## Frames' if FORMAT == 'story' else '## Slides', '']
     for i, (fname, fr) in enumerate(files, 1):
         what = {'title': lambda: fr.get('title') or (p or {}).get('title', ''), 'end': lambda: 'link card',
                 'climate': lambda: 'climate numbers'}.get(fr['type'], lambda: fr.get('src') or fr.get('text', '')[:60])()
         out.append(f"{i}. `{fname}`: {fr['type']}, {what}")
-    stickers = list(s.get('stickers', []))
-    if not any(st['type'] == 'link' for st in stickers):  # every set carries the link
-        url = f"https://www.mtgrp.xyz/projects/{p['slug']}/" if p else 'https://www.mtgrp.xyz/'
-        where = ', over the printed address' if files[-1][1]['type'] == 'single' else ''
-        stickers.append({'frame': len(files), 'type': 'link', 'value': f'{url} (label: Project){where}'})
-    out += ['', '## Add in the Instagram app', '']
-    out += [f"- Frame {st['frame']}: {st['type']} sticker, {st['value']}" for st in stickers]
-    if spec.get('confirm'):
-        out += ['', '## Confirm before posting', ''] + [f'- [ ] {c}' for c in spec['confirm']]
+        if fr.get('alt'): out.append(f"   Alt text: {fr['alt']}")
+    if cap: out += ['', '## Caption', '', '```', cap, '```']
+    if spec.get('wishes'):  # asked of the team, but not holding anything up
+        out += ['', '## Asked of the team', ''] + [f'- {w}' for w in spec['wishes']]
+    if FORMAT == 'story':
+        stickers = list(s.get('stickers', []))
+        if not any(st['type'] == 'link' for st in stickers):  # every set carries the link
+            url = f"https://www.mtgrp.xyz/projects/{p['slug']}/" if p else 'https://www.mtgrp.xyz/'
+            where = ', over the printed address' if files[-1][1]['type'] == 'single' else ''
+            stickers.append({'frame': len(files), 'type': 'link', 'value': f'{url} (label: Project){where}'})
+        out += ['', '## Add in the Instagram app', '']
+        out += [f"- Frame {st['frame']}: {st['type']} sticker, {st['value']}" for st in stickers]
+    else:
+        out += ['', '## Publishing', '',
+                'Approved posts publish themselves at the time above once the Instagram connection is set up '
+                '(stories/README.md). Until then: in the Instagram app, new post, add the slides in order, paste the '
+                'caption, add the alt text under Advanced settings, and schedule it for the time above.']
+        if spec.get('collaborators'): out.append(f"Invite as collaborators: {', '.join(spec['collaborators'])}")
     if p: out += ['', f"Project page: https://www.mtgrp.xyz/projects/{p['slug']}/"]
     return '\n'.join(out) + '\n'
 
+# ── Reels: a drawing read slowly, encoded with ffmpeg ──
+def ease(t): return 0.5 - 0.5 * __import__('math').cos(__import__('math').pi * min(max(t, 0), 1))
+
+def reel_pan(fr, p, n):
+    """A long drawing moves through a band, right to left, with the label and readout still."""
+    im = load(fr['src'], fr.get('box'))
+    band = fr.get('band', 760)
+    s = band / im.height; warn_soft(fr['src'], s)
+    im = im.resize((round(im.width * s), band), Image.LANCZOS)
+    if im.width < W * 1.3: note('pan', f"{fr['src']} is too short for a pan; use a still frame instead")
+    y = fr.get('y', (H - band) // 2 - 80)
+    base = blank(); d = ImageDraw.Draw(base)
+    label_text(d, (MARGIN, SAFE_TOP + 60), fr.get('title', p['title'] if p else ''))
+    if fr.get('label'): label_text(d, (MARGIN, y + band + 90), fr['label'], fill=GREY)
+    if p and fr.get('hud', True): draw_hud(base, p, 'left', y + band + 150)
+    hold = fr.get('hold', 0.12)  # share of the shot spent still at each end
+    span = im.width - W
+    for i in range(n):
+        t = (i / max(n - 1, 1) - hold) / (1 - 2 * hold)
+        x = ease(t) * span
+        c = base.copy()
+        c.paste(im.transform((W, band), Image.EXTENT, (x, 0, x + W, band), Image.BICUBIC), (0, y))
+        yield c
+
+def reel_drift(fr, p, n):
+    """One image, full frame, moving very slowly towards its focus."""
+    im = load(fr['src'], fr.get('box'))
+    z0, z1 = fr.get('zoom', [1.0, 1.08])
+    s = max(W / im.width, H / im.height); warn_soft(fr['src'], s * z1)
+    fx, fy = fr.get('focus', [0.5, 0.5])
+    for i in range(n):
+        z = z0 + (z1 - z0) * ease(i / max(n - 1, 1))
+        w, h = W / (s * z), H / (s * z)
+        x = min(max(fx * im.width - w / 2, 0), im.width - w)
+        y = min(max(fy * im.height - h / 2, 0), im.height - h)
+        yield im.transform((W, H), Image.EXTENT, (x, y, x + w, y + h), Image.BICUBIC)
+
+def render_reel(spec, p, out):
+    fps = spec.get('fps', 30)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
+           '-i', '-', '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000', '-shortest',
+           '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+           '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-level', '4.2', '-g', str(fps * 2),
+           '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+           '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(out / 'reel.mp4')]
+    enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    frames, stills, total = [], [], 0
+    for fr in spec['frames']:
+        n = round(fr.get('seconds', 3) * fps)
+        if fr['type'] == 'pan': gen = reel_pan(fr, p, n)
+        elif fr['type'] == 'drift': gen = reel_drift(fr, p, n)
+        else:
+            still = TYPES[fr['type']](fr, p)[0]
+            if p and fr.get('hud', fr['type'] not in ('title', 'climate', 'cover', 'full')): draw_hud(still, p, 'left', SAFE_BOTTOM - 76)
+            gen = (still for _ in range(n))
+        for i, im in enumerate(gen):
+            enc.stdin.write(im.tobytes())
+            if i in (0, n // 2): stills.append(im.copy())
+            if total == round(spec.get('cover_at', 0) * fps): im.convert('RGB').save(out / 'cover.jpg', quality=95)
+            total += 1
+        frames.append((None, fr))
+    enc.stdin.close()
+    if enc.wait(): sys.exit('ffmpeg failed')
+    tw = 216; sheet = Image.new('RGB', (len(stills) * (tw + 12) + 12, round(tw * H / W) + 24), (225, 225, 225))
+    for i, im in enumerate(stills): sheet.paste(im.resize((tw, round(tw * H / W)), Image.LANCZOS), (12 + i * (tw + 12), 12))
+    sheet.save(out / 'overview.jpg', quality=85)
+    secs = total / fps
+    if not 3 <= secs <= 90: note('pan', f'The reel runs {secs:.1f} s; keep it between 3 and 90.')
+    print(f'  reel {secs:.1f} s')
+    return frames, [('reel.mp4', {'type': 'reel', 'src': f'{secs:.1f} s'})]
+
+# ── Render ──
+SRGB = None
+def save_jpeg(im, path):
+    global SRGB
+    if SRGB is None:
+        from PIL import ImageCms
+        SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+    im.convert('RGB').save(path, quality=95, subsampling=0, icc_profile=SRGB)  # 4:4:4 keeps thin drawn lines crisp
+
 def render(path, with_guides=False):
     spec = json.loads(Path(path).read_text())
+    use_format(spec.get('format', 'story')); NOTES.clear()
     p = project(spec['project']) if spec.get('project') else None
     out = STORIES / 'out' / spec['set']; out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob('*.png'): old.unlink()
-    print(f"{spec['set']}")
-    frames = []
-    for fr in spec['frames']:
-        for im in TYPES[fr['type']](fr, p):
-            # Title and climate cards already show the data, and full-bleed images stay clean;
-            # every other frame carries the readout ("hud": true/false overrides).
-            if p and fr.get('hud', fr['type'] not in ('title', 'climate', 'cover', 'full')): draw_hud(im, p, fr.get('hud_at', 'bottom'))
-            frames.append((im, fr))
-    files = []
-    for i, (im, fr) in enumerate(frames, 1):
-        name = f'{i:02d}.png'; im.save(out / name, optimize=True); files.append((name, fr))
-        if with_guides:
-            (out / 'guides').mkdir(exist_ok=True); guides(im, fr['type']).save(out / 'guides' / name)
-    tw = 270; sheet = Image.new('RGB', (len(frames) * (tw + 12) + 12, round(tw * H / W) + 24), (225, 225, 225))
-    for i, (im, _) in enumerate(frames):
-        sheet.paste(im.resize((tw, round(tw * H / W)), Image.LANCZOS), (12 + i * (tw + 12), 12))
-    sheet.save(out / 'overview.jpg', quality=85)
-    (out / 'brief.md').write_text(brief(spec, files, p))
-    print(f'  {len(frames)} frames -> {out.relative_to(ROOT)}')
+    for old in [*out.glob('*.png'), *out.glob('*.jpg'), *out.glob('*.mp4')]: old.unlink()
+    print(f"{spec['set']} ({FORMAT})")
+    if FORMAT == 'reel':
+        frames, files = render_reel(spec, p, out)
+    else:
+        frames = []
+        for fr in spec['frames']:
+            for im in TYPES[fr['type']](fr, p):
+                # Title and climate cards already show the data, and full-bleed images stay clean;
+                # every other frame carries the readout ("hud": true/false overrides).
+                if p and fr.get('hud', fr['type'] not in ('title', 'climate', 'cover', 'full')): draw_hud(im, p, fr.get('hud_at', 'bottom'))
+                frames.append((im, fr))
+        files = []
+        for i, (im, fr) in enumerate(frames, 1):
+            if FORMAT == 'feed': name = f'{i:02d}.jpg'; save_jpeg(im, out / name)
+            else: name = f'{i:02d}.png'; im.save(out / name, optimize=True)
+            files.append((name, fr))
+            if with_guides and FORMAT == 'story':
+                (out / 'guides').mkdir(exist_ok=True); guides(im, fr['type']).save(out / 'guides' / name)
+        tw = 270; sheet = Image.new('RGB', (len(frames) * (tw + 12) + 12, round(tw * H / W) + 24), (225, 225, 225))
+        for i, (im, _) in enumerate(frames):
+            sheet.paste(im.resize((tw, round(tw * H / W)), Image.LANCZOS), (12 + i * (tw + 12), 12))
+        sheet.save(out / 'overview.jpg', quality=85)
+    cap = caption(spec, p) if FORMAT != 'story' else None
+    if cap: (out / 'caption.txt').write_text(cap + '\n')
+    block, look = check(spec, p, frames, cap)
+    (out / 'brief.md').write_text(brief(spec, files, p, cap, block, look))
+    print(f'  {len(files)} file(s) -> {out.relative_to(ROOT)}')
+    print('  ready to approve' if not block else f'  {len(block)} thing(s) to settle before approval (see brief.md)')
+    return dict(spec=spec, p=p, out=out, files=files, frames=frames, caption=cap, block=block)
+
+def approve(path, by=None):
+    """Re-render, refuse if anything blocks, then mark the set approved. Feed posts and reels
+    are copied with their caption and alt text to stories/publish/<set>/, where the
+    publisher (stories/publish.py) picks them up at publish_at."""
+    import datetime, shutil
+    r = render(path)
+    if r['block']:
+        print('Not approved. Settle these first:'); [print(f'  - {b}') for b in r['block']]; sys.exit(1)
+    spec = r['spec']; now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    spec['approved'] = True; spec['approved_at'] = now
+    if by: spec['approved_by'] = by
+    Path(path).write_text(json.dumps(spec, indent=2, ensure_ascii=False) + '\n')
+    if FORMAT == 'story':
+        print(f"Approved {spec['set']}. Stories are posted by hand (link sticker)."); return
+    dest = STORIES / 'publish' / spec['set']
+    if dest.exists(): shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    media = []
+    for name, fr in r['files']:
+        shutil.copy(r['out'] / name, dest / name)
+        media.append({'file': name, **({'alt': fr['alt']} if fr.get('alt') else {})})
+    post = {'set': spec['set'], 'kind': {'feed': 'CAROUSEL' if len(media) > 1 else 'IMAGE', 'reel': 'REELS'}[FORMAT],
+            'publish_at': spec['publish_at'], 'caption': r['caption'], 'media': media,
+            'collaborators': spec.get('collaborators', []), 'approved_at': now}
+    if FORMAT == 'reel':
+        shutil.copy(r['out'] / 'cover.jpg', dest / 'cover.jpg'); post['cover'] = 'cover.jpg'
+        post['trial'] = spec.get('trial', True); post['share_to_feed'] = spec.get('share_to_feed', not post['trial'])
+    (dest / 'post.json').write_text(json.dumps(post, indent=2, ensure_ascii=False) + '\n')
+    print(f"Approved {spec['set']}: {dest.relative_to(ROOT)} publishes at {spec['publish_at']}.")
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(description='Render Instagram Story sets for MTGRP.')
-    ap.add_argument('sets', nargs='*', help='story set JSON files')
+    ap = argparse.ArgumentParser(description='Render Instagram stories, feed posts and reels for MTGRP.')
+    ap.add_argument('sets', nargs='*', help='set JSON files')
     ap.add_argument('--all', action='store_true', help='render every set in stories/sets/')
-    ap.add_argument('--guides', action='store_true', help='also write frames with the unsafe zones marked')
+    ap.add_argument('--guides', action='store_true', help='also write story frames with the unsafe zones marked')
+    ap.add_argument('--approve', action='store_true', help='check, then approve the given sets for publishing')
+    ap.add_argument('--by', help='who approved (a name, for the record)')
     q = ap.add_argument_group('one-line single story (writes the set file, then renders it)')
     q.add_argument('--single', metavar='PROJECT_ID', help='project id from script.js, e.g. p15')
     q.add_argument('--src', help='photos/<id> name (p15-17) or a path, e.g. stories/media/model.jpg')
@@ -456,4 +724,4 @@ if __name__ == '__main__':
         a.sets = [path]
     sets = sorted((STORIES / 'sets').glob('*.json')) if a.all else a.sets
     if not sets: ap.error('give a set file or --all')
-    for s in sets: render(s, a.guides)
+    for s in sets: approve(s, a.by) if a.approve else render(s, a.guides)
