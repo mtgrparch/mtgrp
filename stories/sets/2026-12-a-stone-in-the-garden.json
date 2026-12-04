@@ -23,10 +23,8 @@
     ]
   },
   "confirm": [
-    "Year of the competition (not on the website; left off the title card).",
     "Frame 4 label: is this drawing the pier, band and slab? Change the label if not.",
-    "p15-17 is only 578 px wide. A larger export of the same drawing would make frame 4 sharper.",
-    "The model photo: physical model or a visualisation? Credit the photographer or the visualiser in the brief and on the website."
+    "Credit lines: who made and who photographed the model, and who made the visualisations? (Left out of the caption if in-house.)"
   ],
   "frames": [
     {
@@ -77,5 +75,9 @@
     {
       "type": "end"
     }
+  ],
+  "wishes": [
+    "Year of the competition (not on the website; left off the title card until known).",
+    "p15-17 is only 578 px wide. A larger export of the same drawing would make frame 4 sharper."
   ]
 }
