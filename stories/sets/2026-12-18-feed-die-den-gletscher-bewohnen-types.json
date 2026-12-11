@@ -1,0 +1,27 @@
+{
+  "set": "2026-12-18-feed-die-den-gletscher-bewohnen-types",
+  "format": "feed",
+  "project": "p12",
+  "publish_at": "2026-12-18T12:30:00+01:00",
+  "strategy": {
+    "objective": "One drawing, one sentence: the three types of dwelling, the plate that closes the week on the grid.",
+    "when": "Friday 12:30 CET.",
+    "measure": "Saves per reach against Tuesday's carousel."
+  },
+  "caption": [
+    "Die den Gletscher bewohnen, St. Gallen. The project addresses the geological threshold between molasse and moraine, proposing a model of dwelling that is responsive to the terrain, water, and social change.",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "europan"
+  ],
+  "frames": [
+    {
+      "type": "fit",
+      "src": "p12-05",
+      "label": "Three types of dwelling",
+      "alt": "Plans of three dwelling types in pale blue and pink, labelled stepped terrace houses, solitary rock buildings and linear farm villas, above a plinth with communal space and a convertible car park."
+    }
+  ]
+}

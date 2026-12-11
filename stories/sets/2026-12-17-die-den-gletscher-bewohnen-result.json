@@ -1,0 +1,26 @@
+{
+  "set": "2026-12-17-die-den-gletscher-bewohnen-result",
+  "project": "p12",
+  "strategy": {
+    "objective": "The result, stated plainly, on the masterplan.",
+    "highlight": "Results",
+    "measure": "Link taps, reshares by tebt+ and Europan.",
+    "stickers": [
+      {
+        "frame": 1,
+        "type": "mention",
+        "value": "tebt+ and Europan (their handles), on the white below the plan"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "type": "single",
+      "src": "p12-02",
+      "label": "Die den Gletscher bewohnen",
+      "bg": "white",
+      "y": 640,
+      "text": "Europan, St. Gallen. First prize, with tebt+."
+    }
+  ]
+}

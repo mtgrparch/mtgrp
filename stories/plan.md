@@ -10,6 +10,7 @@ The week: **Mon** story Single 19:00 · **Tue** carousel 18:30, story set 19:30 
 **Sat** story Single 11:00.
 
 ## Week 1, 7 December 2026: A Stone in the Garden (Tripoli)
+Not approved by 11 December, so nothing went out from the queue. Everything below is rendered and can move to a later week by changing the dates.
 | When | Set | Format | Status |
 |---|---|---|---|
 | Mon 7 Dec 19:00 | `2026-12-03-a-stone-in-the-garden-night` | story Single | rendered; confirm it is not presented as a photograph |
@@ -21,14 +22,15 @@ The week: **Mon** story Single 19:00 · **Tue** carousel 18:30, story set 19:30 
 | Sat 12 Dec 11:00 | `2026-12-12-a-stone-in-the-garden-orchard` | story Single | rendered, ready |
 
 ## Week 2, 14 December: Die den Gletscher bewohnen (St. Gallen)
-Europan winner, with tebt+. Seven images. Sunday-length story set already rendered.
-| When | Set | Format | Notes |
+Europan winner, with tebt+. Seven images; no reel (odd weeks only). Pack made 11 December.
+| When | Set | Format | Status |
 |---|---|---|---|
-| Mon 14 | Single | story | p12-01, the glacier sentence |
-| Tue 15 | Carousel | feed | all seven images; caption in English with the German title as written (German capitalisation) |
-| Tue 15 | `2026-12-die-den-gletscher-bewohnen` | story set, 8 | rendered; Europan edition to confirm |
-| Fri 18 | Plate | feed | the long drawing p12-04 |
-| Sat 19 | Single | story | p12-05 |
+| Mon 14 Dec 19:00 | `2026-12-14-die-den-gletscher-bewohnen-slope` | story Single | rendered; visualisation credit to confirm |
+| Tue 15 Dec 18:30 | `2026-12-15-feed-die-den-gletscher-bewohnen` | carousel, 7 slides | rendered; credit and English title to confirm |
+| Tue 15 Dec 19:30 | `2026-12-die-den-gletscher-bewohnen` | story set, 8 frames | rendered; English title to confirm |
+| Thu 17 Dec 19:00 | `2026-12-17-die-den-gletscher-bewohnen-result` | story Single (Result) | rendered, ready |
+| Fri 18 Dec 12:30 | `2026-12-18-feed-die-den-gletscher-bewohnen-types` | plate | rendered, ready |
+| Sat 19 Dec 11:00 | `2026-12-19-die-den-gletscher-bewohnen-section` | story Single | rendered, ready |
 
 ## Week 3, 21 December: Santa María de Valdeiglesias (Pelayos de la Presa)
 Second prize. Five images. A light week before the break.
@@ -78,7 +80,7 @@ in January, not in March.
 ## Waiting on the team
 - Credits for the model (who made it, who photographed it) and for the visualisations of every project. The original model photograph, if the one sent was compressed by a messaging app.
 - Model photographs of other projects, on the same black ground. These make the best covers.
-- Years for every project; the Europan edition for St. Gallen.
+- Years for every project. For St. Gallen: is the win Europan 18? (The website lists "Europan 18 Portrait, 2026" under publications.)
 - Instagram handles in `stories/handles.json`: Christina Karam, Perla Makhoul, tebt+, esteoeste, Bits to Atoms, [casaleganitos], n'undo.
 - A larger export of p15-17 (578 px wide).
 - Whether @metagroupe is a professional account, and whether the studio wants feed posts to publish themselves (setup in `stories/README.md`).

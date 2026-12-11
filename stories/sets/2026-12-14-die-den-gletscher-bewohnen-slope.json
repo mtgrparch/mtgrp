@@ -1,0 +1,28 @@
+{
+  "set": "2026-12-14-die-den-gletscher-bewohnen-slope",
+  "project": "p12",
+  "strategy": {
+    "objective": "One image, one sentence, the link: keep the project in view between longer sets.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "confirm": [
+    "Who made the visualisation p12-01 (in-house, tebt+, or someone else)? A credit line goes in the caption if it is not in-house."
+  ],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p12-01",
+      "label": "Die den Gletscher bewohnen",
+      "y": 0,
+      "width": 1250,
+      "text": "The project addresses the geological threshold between molasse and moraine, proposing a model of dwelling that is responsive to the terrain, water, and social change.",
+      "bg": "edge",
+      "text_at": "bottom",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    }
+  ]
+}

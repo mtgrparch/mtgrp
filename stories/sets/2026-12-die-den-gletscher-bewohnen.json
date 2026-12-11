@@ -6,7 +6,7 @@
     "audience": "Swiss and German practices, Europan juries and organisers, ETH and HSG circles in St. Gallen, the tebt+ collaborators.",
     "why_now": "The Swiss credential in the portfolio. It has not been shown as a sequence before.",
     "hook": "The landscape image, then the German title set correctly, then the long section read across three frames.",
-    "when": "Sunday, 18:30 CET. Weekend evenings suit slow drawings.",
+    "when": "Tuesday 15 December, 19:30 CET, an hour after the carousel.",
     "highlight": "Projects",
     "measure": "Completion through the three pan frames (exits between 3 and 5 mean the pan is too slow), reshares by Europan and collaborators, new followers from Switzerland.",
     "stickers": [
@@ -23,9 +23,7 @@
     ]
   },
   "confirm": [
-    "Europan edition number and year (shown as plain 'Europan, Winner' until confirmed).",
-    "Site name Ruckhalde, taken from Andrew's biography on the website.",
-    "The website spells the title 'Die Den Gletscher Bewohnen'. Correct German is 'Die den Gletscher bewohnen'. The story uses the correct form; fix the website so they match."
+    "\"Those who inhabit the glacier\" as the English for the title: checked by a German speaker (Bettina or Roman)?"
   ],
   "frames": [
     {
@@ -66,5 +64,9 @@
       "type": "end",
       "title": "Die den Gletscher bewohnen"
     }
+  ],
+  "wishes": [
+    "The website lists \"Europan 18 Portrait, 2026\" under publications. If the win is Europan 18, say so and the caption and title card will read \"Europan 18\".",
+    "The website writes the title \"Die Den Gletscher Bewohnen\"; German capitalisation is \"Die den Gletscher bewohnen\", which these posts use. Worth fixing on the website so they match."
   ]
 }

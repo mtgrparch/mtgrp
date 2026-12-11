@@ -126,9 +126,16 @@ def draw_text(d, xy, text, f, fill=INK, tracking=0):
         ff = f[0 if lat else 1]
         d.text((x, y), r, font=ff, fill=fill, anchor='ls'); x += ff.getlength(r)
 
+ABBREVIATIONS = ('St.', 'Sta.', 'Sto.', 'Dr.', 'No.', 'Nr.', 'ca.', 'e.g.', 'i.e.', 'p.', 'l.')
 def sentences(text):
-    """Each sentence starts on its own line: firmer than letting them run on."""
-    return re.sub(r'(?<=[.!?])\s+(?=[A-Z\u2018\u201C])', '\n', text)
+    """Each sentence starts on its own line: firmer than letting them run on.
+    "St. Gallen" and other abbreviations are not sentence ends."""
+    parts = re.split(r'(?<=[.!?])\s+(?=[A-Z\u2018\u201C])', text)
+    out = []
+    for part in parts:
+        if out and out[-1].endswith(ABBREVIATIONS): out[-1] += ' ' + part
+        else: out.append(part)
+    return '\n'.join(out)
 
 def check_orphans(text, f, width):
     for para in sentences(text).split('\n'):
@@ -371,11 +378,18 @@ def f_single(fr, p):
         im = im.crop((x, 0, x + W, im.height))
     y = fr.get('y', 620)
     bg = fr.get('bg', 'extend')
-    if bg == 'extend' and im.width == W:
+    if bg in ('extend', 'edge') and im.width == W:
+        # extend: stretch the image's own first and last rows (studio photographs on black or white);
+        # edge: a flat colour taken from the image's top and bottom bands (textured skies, foliage).
         c = Image.new('RGB', (W, H))
-        if y > 0: c.paste(im.crop((0, 0, W, 1)).resize((W, y)), (0, 0))
         bottom = y + im.height
-        if bottom < H: c.paste(im.crop((0, im.height - 1, W, im.height)).resize((W, H - bottom)), (0, bottom))
+        if bg == 'edge':
+            mean = lambda box: tuple(round(v) for v in ImageStat.Stat(im.crop(box)).mean)
+            if y > 0: c.paste(mean((0, 0, W, 24)), (0, 0, W, y))
+            if bottom < H: c.paste(mean((0, im.height - 24, W, im.height)), (0, bottom, W, H))
+        else:
+            if y > 0: c.paste(im.crop((0, 0, W, 1)).resize((W, y)), (0, 0))
+            if bottom < H: c.paste(im.crop((0, im.height - 1, W, im.height)).resize((W, H - bottom)), (0, bottom))
     else:
         colour = {'extend': PAPER, 'white': PAPER, 'black': (0, 0, 0)}.get(bg, tuple(bg) if isinstance(bg, list) else PAPER)
         c = Image.new('RGB', (W, H), colour)

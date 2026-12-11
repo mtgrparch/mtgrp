@@ -1,0 +1,23 @@
+{
+  "set": "2026-12-19-die-den-gletscher-bewohnen-section",
+  "project": "p12",
+  "strategy": {
+    "objective": "One image, one sentence, the link: keep the project in view between longer sets.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "frames": [
+    {
+      "type": "single",
+      "src": "p12-06",
+      "label": "Die den Gletscher bewohnen",
+      "bg": "white",
+      "width": 1080,
+      "y": 760,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}
