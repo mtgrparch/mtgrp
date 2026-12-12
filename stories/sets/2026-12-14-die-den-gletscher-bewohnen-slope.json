@@ -6,9 +6,7 @@
     "highlight": "Projects",
     "measure": "Link taps, replies, shares."
   },
-  "confirm": [
-    "Who made the visualisation p12-01 (in-house, tebt+, or someone else)? A credit line goes in the caption if it is not in-house."
-  ],
+  "confirm": [],
   "frames": [
     {
       "type": "single",
@@ -24,5 +22,14 @@
         0.5
       ]
     }
-  ]
+  ],
+  "settled": [
+    {
+      "question": "Who made the visualisation p12-01 (in-house, tebt+, or someone else)? A credit line goes in the caption if it is not in-house.",
+      "answer": "Approved in chat on 12 Dec 2026 without a credit line: treated as in-house."
+    }
+  ],
+  "approved": true,
+  "approved_at": "2026-12-12T08:55:49+00:00",
+  "approved_by": "studio, in chat"
 }

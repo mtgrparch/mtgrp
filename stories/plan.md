@@ -22,18 +22,19 @@ Not approved by 11 December, so nothing went out from the queue. Everything belo
 | Sat 12 Dec 11:00 | `2026-12-12-a-stone-in-the-garden-orchard` | story Single | rendered, ready |
 
 ## Week 2, 14 December: Die den Gletscher bewohnen (St. Gallen)
-Europan winner, with tebt+. Seven images; no reel (odd weeks only). Pack made 11 December.
+Europan winner, with tebt+. Seven images; no reel (odd weeks only). Pack made 11 December, approved 12 December.
 | When | Set | Format | Status |
 |---|---|---|---|
-| Mon 14 Dec 19:00 | `2026-12-14-die-den-gletscher-bewohnen-slope` | story Single | rendered; visualisation credit to confirm |
-| Tue 15 Dec 18:30 | `2026-12-15-feed-die-den-gletscher-bewohnen` | carousel, 7 slides | rendered; credit and English title to confirm |
-| Tue 15 Dec 19:30 | `2026-12-die-den-gletscher-bewohnen` | story set, 8 frames | rendered; English title to confirm |
-| Thu 17 Dec 19:00 | `2026-12-17-die-den-gletscher-bewohnen-result` | story Single (Result) | rendered, ready |
-| Fri 18 Dec 12:30 | `2026-12-18-feed-die-den-gletscher-bewohnen-types` | plate | rendered, ready |
-| Sat 19 Dec 11:00 | `2026-12-19-die-den-gletscher-bewohnen-section` | story Single | rendered, ready |
+| Mon 14 Dec 19:00 | `2026-12-14-die-den-gletscher-bewohnen-slope` | story Single | approved |
+| Tue 15 Dec 18:30 | `2026-12-15-feed-die-den-gletscher-bewohnen` | carousel, 7 slides | approved |
+| Tue 15 Dec 19:30 | `2026-12-die-den-gletscher-bewohnen` | story set, 8 frames | approved |
+| Thu 17 Dec 19:00 | `2026-12-17-die-den-gletscher-bewohnen-result` | story Single (Result) | approved |
+| Fri 18 Dec 12:30 | `2026-12-18-feed-die-den-gletscher-bewohnen-types` | plate | approved |
+| Sat 19 Dec 11:00 | `2026-12-19-die-den-gletscher-bewohnen-section` | story Single | approved |
 
 ## Week 3, 21 December: Santa María de Valdeiglesias (Pelayos de la Presa)
 Second prize. Five images. A light week before the break.
+If the five A Stone in the Garden questions (week 1) are answered by 18 December, run that pack this week instead: it is rendered and only needs new dates.
 | When | Set | Format | Notes |
 |---|---|---|---|
 | Tue 22 | Carousel | feed | Spanish line under the English, checked by a Spanish speaker |

@@ -23,10 +23,7 @@
     "switzerland"
   ],
   "collaborators": [],
-  "confirm": [
-    "Who made the visualisation p12-01 (in-house, tebt+, or someone else)? A credit line goes in the caption if it is not in-house.",
-    "\"Those who inhabit the glacier\" as the English for the title: checked by a German speaker (Bettina or Roman)?"
-  ],
+  "confirm": [],
   "wishes": [
     "The website lists \"Europan 18 Portrait, 2026\" under publications. If the win is Europan 18, say so and the caption and title card will read \"Europan 18\".",
     "The website writes the title \"Die Den Gletscher Bewohnen\"; German capitalisation is \"Die den Gletscher bewohnen\", which these posts use. Worth fixing on the website so they match.",
@@ -84,5 +81,18 @@
       "label": "Diagram, resourcing",
       "alt": "Detail of the diagram: local building materials drawn with their sources, timber, clay, concrete and stone, with arrows for reuse, extraction, production and transport."
     }
-  ]
+  ],
+  "settled": [
+    {
+      "question": "Who made the visualisation p12-01 (in-house, tebt+, or someone else)? A credit line goes in the caption if it is not in-house.",
+      "answer": "Approved in chat on 12 Dec 2026 without a credit line: treated as in-house."
+    },
+    {
+      "question": "\"Those who inhabit the glacier\" as the English for the title: checked by a German speaker (Bettina or Roman)?",
+      "answer": "Approved in chat on 12 Dec 2026 as written."
+    }
+  ],
+  "approved": true,
+  "approved_at": "2026-12-12T08:55:50+00:00",
+  "approved_by": "studio, in chat"
 }
