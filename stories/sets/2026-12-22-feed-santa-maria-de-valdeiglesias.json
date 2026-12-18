@@ -1,0 +1,85 @@
+{
+  "set": "2026-12-22-feed-santa-maria-de-valdeiglesias",
+  "format": "feed",
+  "project": "p09",
+  "publish_at": "2026-12-22T18:30:00+01:00",
+  "strategy": {
+    "objective": "A second prize in Spain on the grid: the move (a new volume set into the cloister), the monastery in its valley, the programme, the material study.",
+    "audience": "Spanish practices and schools (ETSAM, Madrid), heritage juries and organisers, the Madrid office's network.",
+    "hook": "Slide 1 is the hand setting the blue volume into the cloister; slide 2 the monastery with the new tower. The plan is what people save.",
+    "when": "Tuesday 18:30 CET. The Result story follows at 19:30. The last feed post before the break.",
+    "measure": "Saves and shares per reach at 48 hours against the Gletscher carousel; profile visits and follows from Spain."
+  },
+  "caption": [
+    "Santa María de Valdeiglesias, Pelayos de la Presa (Madrid). Adaptive reuse of the monastery, second prize.",
+    "The project negotiates between the preserved fabric of a historic religious complex and a contemporary programme for collective inhabitation, working with rather than against the existing spatial hierarchies of monastic life.",
+    "Concurso para la rehabilitación y el nuevo uso del monasterio de Santa María de Valdeiglesias. Segundo premio.",
+    "{status} · {coords} · {temps}",
+    "Team: {team}",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "adaptivereuse",
+    "spain"
+  ],
+  "collaborators": [],
+  "confirm": [
+    "Credits: is every image in-house? In particular the aerial photograph under the montage (slides 2 and 3) and the line drawing of the monastery (slide 1). If not, whose, so the caption can say \"Aerial photograph: Name\".",
+    "The Spanish line (third paragraph of the caption): checked by a Spanish speaker in the studio?",
+    "Slide 4: the plan reads \"resataurant\", and at this crop it is legible. Send a corrected export, or approve it as it is?"
+  ],
+  "wishes": [
+    "The competition's name, organiser and year, and a link to the results or jury report if there is one. The Result story and the caption would name it.",
+    "p09-05, the night view at the roundabout, is left out: 1,443 px wide, too small for the feed, and I can't tell what it shows. A larger export and one line on it, and it can go in later."
+  ],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p09-02",
+      "bg": "white",
+      "y": 0,
+      "width": 1080,
+      "alt": "Collage drawing: a hand lowers a blue cube into the cloister of the monastery, which is drawn in black line with the church roof in green. A yellow bar lies on the ground beside it.",
+      "hud": false
+    },
+    {
+      "type": "full",
+      "src": "p09-01",
+      "focus": [
+        0.68,
+        0.5
+      ],
+      "alt": "Photomontage over an aerial photograph of the monastery: a translucent tower rises from the corner of the stone wing, beside a new pitched metal roof with a glazed gable. People on the lawn of the courtyard to the left; the town and wooded hills behind."
+    },
+    {
+      "type": "full",
+      "src": "p09-01",
+      "focus": [
+        0.25,
+        0.5
+      ],
+      "alt": "Photomontage, the same view to the west: the stone facade of the ruined church with statues in niches, a green volume behind it, a yellow arcade along the courtyard and a blue roof inside the walls. Stone pines in the foreground."
+    },
+    {
+      "type": "fit",
+      "src": "p09-04",
+      "box": [
+        0.235,
+        0.1,
+        0.87,
+        0.81
+      ],
+      "label": "Plan",
+      "alt": "Plan of the monastery and its grounds with the new programme labelled in blue: coworking, stage, theatre, café, ball pit, workshops, restaurant, stores, airbnb, cellar, gallery and a roof platform."
+    },
+    {
+      "type": "single",
+      "src": "p09-03",
+      "bg": "white",
+      "width": 1080,
+      "y": 135,
+      "alt": "Three pairs of hands printed in blue halftone. Each pair holds a fragment of stone and a ball of ochre clay; from top to bottom the clay is pressed onto the stone and keeps its imprint."
+    }
+  ]
+}

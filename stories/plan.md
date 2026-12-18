@@ -33,13 +33,13 @@ Europan winner, with tebt+. Seven images; no reel (odd weeks only). Pack made 11
 | Sat 19 Dec 11:00 | `2026-12-19-die-den-gletscher-bewohnen-section` | story Single | approved |
 
 ## Week 3, 21 December: Santa María de Valdeiglesias (Pelayos de la Presa)
-Second prize. Five images. A light week before the break.
-If the five A Stone in the Garden questions (week 1) are answered by 18 December, run that pack this week instead: it is rendered and only needs new dates.
-| When | Set | Format | Notes |
+Second prize. Five images; four used (p09-05 is too small and unexplained). The A Stone in the Garden questions were not answered by 18 December, so this week runs as planned. A light week: Thursday to Saturday are Christmas, so no plate, no reel and no story after Wednesday. Pack made 18 December.
+| When | Set | Format | Status |
 |---|---|---|---|
-| Tue 22 | Carousel | feed | Spanish line under the English, checked by a Spanish speaker |
-| Tue 22 | Single | story | p09-03 (hands) |
-| | Reel | | skipped: holiday week |
+| Mon 21 Dec 19:00 | `2026-12-21-santa-maria-de-valdeiglesias-cube` | story Single (p09-02, the hand and the cube) | ready |
+| Tue 22 Dec 18:30 | `2026-12-22-feed-santa-maria-de-valdeiglesias` | carousel, 5 slides | credits, Spanish line and the plan's label to confirm |
+| Tue 22 Dec 19:30 | `2026-12-22-santa-maria-de-valdeiglesias-result` | story Single (Result, on the plan) | the plan's label to confirm |
+| Wed 23 Dec 11:00 | `2026-12-23-santa-maria-de-valdeiglesias-hands` | story Single (p09-03, no text) | ready |
 
 ## Week 4, 28 December: nothing
 A quiet week is better than filler.

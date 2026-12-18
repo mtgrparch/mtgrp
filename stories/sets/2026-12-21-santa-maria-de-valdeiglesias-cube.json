@@ -1,0 +1,22 @@
+{
+  "set": "2026-12-21-santa-maria-de-valdeiglesias-cube",
+  "project": "p09",
+  "strategy": {
+    "objective": "One image, one sentence, the link, the evening before the carousel.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "confirm": [],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p09-02",
+      "label": "Santa María de Valdeiglesias",
+      "bg": "white",
+      "y": 0,
+      "width": 1080,
+      "text_at": "bottom",
+      "text": "The project negotiates between the preserved fabric of a historic religious complex and a contemporary programme for collective inhabitation, working with rather than against the existing spatial hierarchies of monastic life."
+    }
+  ]
+}

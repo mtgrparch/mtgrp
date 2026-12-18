@@ -1,0 +1,20 @@
+{
+  "set": "2026-12-23-santa-maria-de-valdeiglesias-hands",
+  "project": "p09",
+  "strategy": {
+    "objective": "The last image before the break: the study in clay and stone, no words, the link.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "confirm": [],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p09-03",
+      "label": "Santa María de Valdeiglesias",
+      "bg": "white",
+      "width": 1080,
+      "y": 400
+    }
+  ]
+}

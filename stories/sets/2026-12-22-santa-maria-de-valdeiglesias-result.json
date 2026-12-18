@@ -1,0 +1,29 @@
+{
+  "set": "2026-12-22-santa-maria-de-valdeiglesias-result",
+  "project": "p09",
+  "strategy": {
+    "objective": "The result, stated plainly, on the plan. An hour after the carousel.",
+    "highlight": "Results",
+    "measure": "Link taps, shares, profile visits from Spain."
+  },
+  "confirm": [
+    "The plan reads \"resataurant\", and at this size it is legible (same drawing as carousel slide 4). Send a corrected export, or approve it as it is?"
+  ],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p09-04",
+      "box": [
+        0.235,
+        0.1,
+        0.87,
+        0.81
+      ],
+      "label": "Santa María de Valdeiglesias",
+      "bg": "white",
+      "y": 620,
+      "text": "Second prize in the competition for the adaptive reuse of the monastery of Santa María de Valdeiglesias.",
+      "width": 960
+    }
+  ]
+}
