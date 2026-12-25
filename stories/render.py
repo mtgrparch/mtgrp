@@ -189,6 +189,7 @@ def climate(p):
 
 def hud_lines(p):
     """Coordinates and average temperatures, written as the website's data readout."""
+    if isinstance(p, list): return p  # a frame's own "readout": lines, for sets that belong to no single project
     coord, hot, cold = info(p, 'Coordinates'), info(p, 'Avg Hot'), info(p, 'Avg Cold')
     m = re.match(r'(\d+)°([NS])\s*(\d+)°([EW])', coord or '')
     return [x for x in (m and f'{int(m[1])}°{m[2]} — {int(m[3])}°{m[4]}', hot and cold and f'T {hot} / {cold}') if x]
@@ -654,7 +655,8 @@ def render(path, with_guides=False):
             for im in TYPES[fr['type']](fr, p):
                 # Title and climate cards already show the data, and full-bleed images stay clean;
                 # every other frame carries the readout ("hud": true/false overrides).
-                if p and fr.get('hud', fr['type'] not in ('title', 'climate', 'cover', 'full')): draw_hud(im, p, fr.get('hud_at', 'bottom'))
+                if fr.get('readout'): draw_hud(im, fr['readout'], fr.get('hud_at', 'bottom'))
+                elif p and fr.get('hud', fr['type'] not in ('title', 'climate', 'cover', 'full')): draw_hud(im, p, fr.get('hud_at', 'bottom'))
                 frames.append((im, fr))
         files = []
         for i, (im, fr) in enumerate(frames, 1):
