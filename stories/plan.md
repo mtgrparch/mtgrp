@@ -33,7 +33,7 @@ Europan winner, with tebt+. Seven images; no reel (odd weeks only). Pack made 11
 | Sat 19 Dec 11:00 | `2026-12-19-die-den-gletscher-bewohnen-section` | story Single | approved |
 
 ## Week 3, 21 December: Santa María de Valdeiglesias (Pelayos de la Presa)
-Second prize. Five images; four used (p09-05 is too small and unexplained). The A Stone in the Garden questions were not answered by 18 December, so this week runs as planned. A light week: Thursday to Saturday are Christmas, so no plate, no reel and no story after Wednesday. Pack made 18 December.
+Second prize. Five images; four used (p09-05 is too small and unexplained). The A Stone in the Garden questions were not answered by 18 December, so this week runs as planned. A light week: Thursday to Saturday are Christmas, so no plate, no reel and no story after Wednesday. Pack made 18 December. Not approved (the studio asked for a change on 22 December without saying which), so nothing went out. Rendered and ready to move to a later week by changing the dates.
 | When | Set | Format | Status |
 |---|---|---|---|
 | Mon 21 Dec 19:00 | `2026-12-21-santa-maria-de-valdeiglesias-cube` | story Single (p09-02, the hand and the cube) | ready |
@@ -42,7 +42,7 @@ Second prize. Five images; four used (p09-05 is too small and unexplained). The 
 | Wed 23 Dec 11:00 | `2026-12-23-santa-maria-de-valdeiglesias-hands` | story Single (p09-03, no text) | ready |
 
 ## Week 4, 28 December: nothing
-A quiet week is better than filler.
+A quiet week is better than filler. No pack made on 25 December.
 
 ## Week 5, 4 January 2027: A Home in the Sun (Lysá nad Labem)
 Fourth prize, with tebt+. Ten images. Reel week. Thermal Notes 02: concrete core as thermal mass, timber wings, 3–17 °C.
