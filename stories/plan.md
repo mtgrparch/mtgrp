@@ -45,7 +45,7 @@ Second prize. Five images; four used (p09-05 is too small and unexplained). The 
 A quiet week is better than filler. No pack made on 25 December.
 
 ## Week 5, 4 January 2027: A Home in the Sun (Lysá nad Labem)
-Fourth prize, with tebt+. Ten images, seven used (p13-01 and p13-07 are left out: posed people). Reel week. Pack made 1 January. On Tuesday everything moves to midday: the Three Kings parades fill Madrid that evening.
+Fourth prize, with tebt+. Ten images, eight used (p13-01 and p13-07 are left out: posed people). Reel week. Pack made 1 January. On Tuesday everything moves to midday: the Three Kings parades fill Madrid that evening.
 | When | Set | Format | Status |
 |---|---|---|---|
 | Mon 4 Jan 19:00 | `2027-01-04-a-home-in-the-sun-structure` | story Single | ready |
