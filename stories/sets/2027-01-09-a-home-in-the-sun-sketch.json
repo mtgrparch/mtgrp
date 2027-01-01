@@ -1,0 +1,23 @@
+{
+  "set": "2027-01-09-a-home-in-the-sun-sketch",
+  "project": "p13",
+  "strategy": {
+    "objective": "The last angle: the sketch of references, no words, the link.",
+    "highlight": "Drawings",
+    "measure": "Replies, link taps."
+  },
+  "confirm": [],
+  "wishes": [
+    "What the sketch p13-04 shows. If the large building is the castle at Lysá nad Labem, one line can say so."
+  ],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p13-04",
+      "label": "A Home in the Sun",
+      "bg": "white",
+      "width": 1000,
+      "y": 480
+    }
+  ]
+}

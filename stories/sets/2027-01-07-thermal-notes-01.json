@@ -1,0 +1,64 @@
+{
+  "set": "2027-01-07-thermal-notes-01",
+  "project": "p13",
+  "strategy": {
+    "objective": "Open the Thermal Notes series: one project, one climate idea, read through the section. Mass in the core, air through the wings.",
+    "highlight": "Thermal Notes",
+    "measure": "Back taps on frames 2 and 3, shares, link taps."
+  },
+  "confirm": [
+    "Frames 2 to 4: is this how the building works, sun stopped by the awnings, air crossing the rooms, warm private wings and a cool public core? The labels come from your own drawings."
+  ],
+  "frames": [
+    {
+      "type": "title",
+      "series": "Thermal Notes 01"
+    },
+    {
+      "type": "fit",
+      "src": "p13-09",
+      "box": [
+        0.13,
+        0.1,
+        0.4485,
+        0.9
+      ],
+      "margin": 20,
+      "label": "Section, sun"
+    },
+    {
+      "type": "fit",
+      "src": "p13-09",
+      "box": [
+        0.4485,
+        0.1,
+        0.775,
+        0.9
+      ],
+      "margin": 20,
+      "label": "Section, air"
+    },
+    {
+      "type": "fit",
+      "src": "p13-08",
+      "box": [
+        0.033,
+        0.744,
+        0.29,
+        0.8555
+      ],
+      "label": "Comfort gradient"
+    },
+    {
+      "type": "climate",
+      "label": "Thermal Notes 01"
+    },
+    {
+      "type": "text",
+      "text": "The project relies on passive climate strategies, utilizing high thermal mass and cross-ventilation, while the landscape functions as an active therapeutic instrument calibrated to provide temporal and olfactory orientation."
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

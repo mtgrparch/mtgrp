@@ -1,0 +1,31 @@
+{
+  "set": "2027-01-08-feed-a-home-in-the-sun-household",
+  "format": "feed",
+  "project": "p13",
+  "publish_at": "2027-01-08T12:30:00+01:00",
+  "strategy": {
+    "objective": "One drawing: who lives in it.",
+    "hook": "The six residents listed on the plan.",
+    "measure": "Saves and shares per reach."
+  },
+  "caption": [
+    "A Home in the Sun, Lysá nad Labem. One household: six rooms and a shared living room.",
+    "Drawn for an elderly widower, an army veteran, late honeymooners, a die-hard cook, a loving grandma and a retired architect.",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "housing"
+  ],
+  "confirm": [
+    "The household plan reads \"Dinning Room\". Send a corrected export, or approve it as it is?"
+  ],
+  "frames": [
+    {
+      "type": "fit",
+      "src": "p13-10",
+      "label": "Household plan",
+      "alt": "Plan of one household: six bedrooms with bathrooms and terraces along a corridor, and a shared living room, dining table and kitchen. A list names the residents: elderly widower, army veteran, late honeymooners, die-hard cook, loving grandma, retired architect."
+    }
+  ]
+}

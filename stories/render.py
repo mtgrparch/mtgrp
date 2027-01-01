@@ -379,8 +379,9 @@ def f_single(fr, p):
         im = im.crop((x, 0, x + W, im.height))
     y = fr.get('y', 620)
     bg = fr.get('bg', 'extend')
-    if bg in ('extend', 'edge') and im.width == W:
+    if bg in ('extend', 'edge', 'smooth') and im.width == W:
         # extend: stretch the image's own first and last rows (studio photographs on black or white);
+        # smooth: the same without streaks, for pale studio grounds that are not quite even;
         # edge: a flat colour taken from the image's top and bottom bands (textured skies, foliage).
         c = Image.new('RGB', (W, H))
         bottom = y + im.height
@@ -388,6 +389,10 @@ def f_single(fr, p):
             mean = lambda box: tuple(round(v) for v in ImageStat.Stat(im.crop(box)).mean)
             if y > 0: c.paste(mean((0, 0, W, 24)), (0, 0, W, y))
             if bottom < H: c.paste(mean((0, im.height - 24, W, im.height)), (0, bottom, W, H))
+        elif bg == 'smooth':  # extend without streaks: the edge bands, averaged to a soft left-to-right gradient
+            soft = lambda box, h: im.crop(box).resize((6, 1), Image.BOX).resize((W, 1), Image.BICUBIC).resize((W, h))
+            if y > 0: c.paste(soft((0, 0, W, 16), y), (0, 0))
+            if bottom < H: c.paste(soft((0, im.height - 16, W, im.height), H - bottom), (0, bottom))
         else:
             if y > 0: c.paste(im.crop((0, 0, W, 1)).resize((W, y)), (0, 0))
             if bottom < H: c.paste(im.crop((0, im.height - 1, W, im.height)).resize((W, H - bottom)), (0, bottom))

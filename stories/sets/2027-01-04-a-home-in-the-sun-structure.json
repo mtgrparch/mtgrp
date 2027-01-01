@@ -1,0 +1,21 @@
+{
+  "set": "2027-01-04-a-home-in-the-sun-structure",
+  "project": "p13",
+  "strategy": {
+    "objective": "One image, one sentence, the link, the evening before the carousel: concrete core, timber wings.",
+    "highlight": "Projects",
+    "measure": "Link taps, replies, shares."
+  },
+  "confirm": [],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p13-06",
+      "label": "A Home in the Sun",
+      "width": 1080,
+      "y": 620,
+      "bg": "smooth",
+      "text": "The architecture establishes a clear structural dichotomy: a dense, in-situ concrete communal core consolidates daytime collective programs, while prefabricated timber wings hold the private, quiet residential households."
+    }
+  ]
+}

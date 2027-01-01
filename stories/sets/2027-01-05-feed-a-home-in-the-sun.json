@@ -1,0 +1,99 @@
+{
+  "set": "2027-01-05-feed-a-home-in-the-sun",
+  "format": "feed",
+  "project": "p13",
+  "publish_at": "2027-01-05T12:30:00+01:00",
+  "strategy": {
+    "objective": "A fourth prize for a home for people living with dementia, read through the clock, the plan and the section.",
+    "audience": "Czech and Central European practices and juries; care and housing clients; schools; tebt+.",
+    "hook": "Slide 1 is the structure without its skin; slide 2 the building drawn inside its town. The circadian clock on slide 3 is what people save.",
+    "when": "Tuesday 12:30 CET, not 18:30: the Three Kings parades fill Madrid that evening.",
+    "measure": "Saves and shares per reach at 48 hours."
+  },
+  "caption": [
+    "A Home in the Sun. A home for seniors in Lysá nad Labem, Czech Republic. Competition, fourth prize.",
+    "An elderly care facility organized around the natural circadian rhythm to mitigate the disorientation associated with dementia. The architecture establishes a clear structural dichotomy: a dense, in-situ concrete communal core consolidates daytime collective programs, while prefabricated timber wings hold the private, quiet residential households.",
+    "{status} · {coords} · {temps}",
+    "Team: {team}\nWith {collaborators}",
+    "{link}"
+  ],
+  "hashtags": [
+    "architecture",
+    "timberconstruction",
+    "czechrepublic"
+  ],
+  "collaborators": [],
+  "confirm": [
+    "Who made the visualisations on slides 1 and 6 (in-house, tebt+, or someone else)? A credit line goes in the caption if they are not in-house."
+  ],
+  "wishes": [
+    "The competition's name, organiser and year. The website gives the prize only.",
+    "A Czech line for the caption, if anyone in the studio's circle can write or check it.",
+    "Instagram handle of tebt+, to invite them as co-author of the post."
+  ],
+  "frames": [
+    {
+      "type": "single",
+      "src": "p13-06",
+      "bg": "smooth",
+      "width": 1080,
+      "y": 150,
+      "hud": false,
+      "alt": "Visualisation of the bare structure from above: a square concrete core with a courtyard at its centre and four timber wings around it, their roof battens exposed."
+    },
+    {
+      "type": "full",
+      "src": "p13-02",
+      "focus": [
+        0.34,
+        0.5
+      ],
+      "alt": "Line drawing from the air: the square building with its courtyard and four pitched wings stands among trees at the edge of town, with rows of apartment blocks behind and fields beside it."
+    },
+    {
+      "type": "fit",
+      "src": "p13-08",
+      "box": [
+        0.293,
+        0,
+        0.7603,
+        0.2215
+      ],
+      "label": "Circadian rhythm",
+      "alt": "Diagram: a clock of the body around an elderly couple, marking deepest sleep, lowest body temperature, highest alertness, best coordination and the start of melatonin secretion, with small drawings of rest, morning coffee, work and company around it."
+    },
+    {
+      "type": "fit",
+      "src": "p13-03",
+      "box": [
+        0.13,
+        0.075,
+        0.8,
+        0.82
+      ],
+      "label": "Ground floor plan",
+      "alt": "Ground floor plan: a square ring of shared rooms around a planted courtyard, with two residential households, a medical block and a social hall attached to its corners, in a garden."
+    },
+    {
+      "type": "fit",
+      "src": "p13-09",
+      "box": [
+        0.44,
+        0.12,
+        0.8,
+        0.92
+      ],
+      "label": "Section, detail",
+      "alt": "Detail of the section through a residential wing: bedrooms on two floors above a common ground floor, with arrows for air crossing the rooms and passing under the roof, and sun stopped by awnings."
+    },
+    {
+      "type": "full",
+      "src": "p13-05",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "alt": "Visualisation from the street on an overcast day: a timber-clad wing with white awnings on a concrete base, the glazed core behind a yellow tree, and a wide meadow in front."
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "set": "2026-12-thermal-notes-01",
+  "set": "thermal-notes-02-a-well-tempered-house",
   "project": "p14",
   "strategy": {
-    "objective": "Open the Thermal Notes series: one project, one climate device, read through a section. The series is what makes the account recognisably MTGRP's.",
+    "objective": "Thermal Notes, second in the series: one project, one climate device, read through a section. The series is what makes the account recognisably MTGRP's.",
     "audience": "Architects and students who save sections; clients in Lebanon thinking about building without air conditioning.",
     "why_now": "The house in Ghazir is ongoing, so the series can follow it to site later.",
     "hook": "A plain series card, then the section, then a close-up where the air arrows can be read. The numbers on frame 4 are the part people screenshot.",
@@ -24,7 +24,7 @@
   "frames": [
     {
       "type": "title",
-      "series": "Thermal Notes 01"
+      "series": "Thermal Notes 02"
     },
     {
       "type": "fit",
@@ -52,7 +52,7 @@
     },
     {
       "type": "climate",
-      "label": "Thermal Notes 01"
+      "label": "Thermal Notes 02"
     },
     {
       "type": "text",

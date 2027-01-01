@@ -45,10 +45,19 @@ Second prize. Five images; four used (p09-05 is too small and unexplained). The 
 A quiet week is better than filler. No pack made on 25 December.
 
 ## Week 5, 4 January 2027: A Home in the Sun (Lysá nad Labem)
-Fourth prize, with tebt+. Ten images. Reel week. Thermal Notes 02: concrete core as thermal mass, timber wings, 3–17 °C.
+Fourth prize, with tebt+. Ten images, seven used (p13-01 and p13-07 are left out: posed people). Reel week. Pack made 1 January. On Tuesday everything moves to midday: the Three Kings parades fill Madrid that evening.
+| When | Set | Format | Status |
+|---|---|---|---|
+| Mon 4 Jan 19:00 | `2027-01-04-a-home-in-the-sun-structure` | story Single | ready |
+| Tue 5 Jan 12:30 | `2027-01-05-feed-a-home-in-the-sun` | carousel, 6 slides | visualisation credit to confirm |
+| Tue 5 Jan 13:30 | `2027-01-05-a-home-in-the-sun-rhythm` | story Single | ready |
+| Thu 7 Jan 18:30 | `2027-01-07-reel-a-home-in-the-sun-section` | trial reel, 17 s | ready |
+| Thu 7 Jan 19:00 | `2027-01-07-thermal-notes-01` | story, Thermal Notes 01, 7 frames | reading of the section to confirm |
+| Fri 8 Jan 12:30 | `2027-01-08-feed-a-home-in-the-sun-household` | plate | "Dinning Room" on the drawing to confirm |
+| Sat 9 Jan 11:00 | `2027-01-09-a-home-in-the-sun-sketch` | story Single | ready |
 
 ## Week 6, 11 January: A Well-Tempered House (Ghazir)
-Ongoing, twelve images. Story: `2026-12-thermal-notes-01` (rendered; Andrew to check frame 5; client's consent to show an ongoing house).
+Ongoing, twelve images. Story: `thermal-notes-02-a-well-tempered-house` (Thermal Notes 02, since week 5 opens the series; rendered; Andrew to check frame 5; client's consent to show an ongoing house).
 
 ## Week 7, 18 January: Holcim Visitor Center (Siggenthal)
 Competition entry, with tebt+. Eleven images. Reel week. Confirm the results are public.
